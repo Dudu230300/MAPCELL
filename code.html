@@ -1,0 +1,1922 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MapCell® — Sistema Unificado ERP &amp; PDV (Vila Isabel · RJ)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'sidebar-bg': '#181A1F',
+            'sidebar-border': '#282B33',
+            'sidebar-hover': '#23262E',
+            'sidebar-active-bg': '#322911',
+            'sidebar-active-text': '#F5B800',
+            'sidebar-text': '#E5E7EB',
+            'sidebar-muted': '#8E94A0',
+            'brand-gold': '#F5B800',
+            'brand-gold-hover': '#E0A800',
+            'brand-gold-tint': '#FEF9E7',
+            'brand-on-gold': '#181A1F',
+            'canvas-bg': '#FFFFFF',
+            'surface-subtle': '#F9FAFB',
+            'surface-border': '#E5E7EB',
+            'ink-primary': '#111827',
+            'ink-secondary': '#6B7280',
+            'status-green-bg': '#DCFCE7',
+            'status-green-text': '#15803D',
+            'status-amber-bg': '#FEF3C7',
+            'status-amber-text': '#B45309',
+            'status-blue-bg': '#E0F2FE',
+            'status-blue-text': '#0369A1',
+            'status-red-bg': '#FEE2E2',
+            'status-red-text': '#B91C1C',
+          },
+          fontFamily: {
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;1,800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas-bg text-ink-primary font-body antialiased">
+
+  <!-- ==================== 1. TELA DE LOGIN ==================== -->
+  <div id="screen-login" class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Painel Esquerdo Escuro -->
+    <aside class="w-full lg:w-[440px] shrink-0 bg-sidebar-bg text-sidebar-text p-8 lg:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-sidebar-border">
+      <div class="flex flex-col gap-6">
+        <div class="flex flex-col">
+          <div class="flex items-baseline gap-0.5 select-none">
+            <span class="font-headline italic font-extrabold text-3xl tracking-tight text-white">Map</span>
+            <span class="font-headline italic font-extrabold text-3xl tracking-tight text-brand-gold">Cell</span>
+            <span class="text-sm text-sidebar-muted ml-0.5">®</span>
+          </div>
+          <span class="text-[11px] tracking-widest uppercase text-sidebar-text font-medium mt-0.5">Reparo de Celulares</span>
+        </div>
+
+        <div class="flex flex-col gap-2 pt-2">
+          <h1 class="font-headline text-2xl font-bold text-white leading-snug">Gestão de Assistência Técnica &amp; Frente de Caixa</h1>
+          <p class="text-sm text-sidebar-muted leading-relaxed">Sistema integrado para controle de Ordens de Serviço, estoque de peças, clientes, financeiro e PDV rápido no balcão.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3 pt-8 border-t border-sidebar-border text-xs text-sidebar-muted">
+        <div class="flex items-center gap-2 text-sidebar-text">
+          <span class="material-symbols-outlined text-base text-brand-gold" aria-hidden="true">location_on</span>
+          <span>Boulevard 28 de Setembro, Nº 373 - Loja H · Vila Isabel</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">call</span>
+          <span>(21) 97486-8181 · Rio de Janeiro - RJ</span>
+        </div>
+        <div class="flex items-center justify-between pt-2 text-[11px]">
+          <span>Edição Desktop Windows · Banco Local</span>
+          <span class="font-mono text-brand-gold">v2.4</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Painel Direito Claro: Login -->
+    <main class="flex-1 bg-canvas-bg flex items-center justify-center p-6 sm:p-12">
+      <div class="w-full max-w-md flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="font-headline text-2xl font-bold text-ink-primary">Entrar no sistema</h2>
+          <p class="text-sm text-ink-secondary">Selecione seu operador e informe o PIN para abrir o turno.</p>
+        </div>
+
+        <!-- Seleção rápida de operador -->
+        <div class="grid grid-cols-3 gap-2.5" role="group" aria-label="Selecionar operador">
+          <button type="button" data-user="mariana@mapcell.rj" data-name="Mariana Costa" data-initials="MC" data-role="Balcão &amp; Gerência" class="op-btn p-3 rounded-lg border border-brand-gold bg-brand-gold-tint text-left transition-colors flex flex-col gap-1">
+            <span class="text-xs font-semibold text-ink-primary">Mariana</span>
+            <span class="text-[11px] text-ink-secondary">Gerência</span>
+          </button>
+          <button type="button" data-user="lucas@mapcell.rj" data-name="Lucas Oliveira" data-initials="LO" data-role="Bancada Técnica" class="op-btn p-3 rounded-lg border border-surface-border bg-canvas-bg hover:bg-surface-subtle text-left transition-colors flex flex-col gap-1">
+            <span class="text-xs font-semibold text-ink-primary">Lucas</span>
+            <span class="text-[11px] text-ink-secondary">Bancada</span>
+          </button>
+          <button type="button" data-user="pedro@mapcell.rj" data-name="Pedro Henrique" data-initials="PH" data-role="Caixa / PDV" class="op-btn p-3 rounded-lg border border-surface-border bg-canvas-bg hover:bg-surface-subtle text-left transition-colors flex flex-col gap-1">
+            <span class="text-xs font-semibold text-ink-primary">Pedro</span>
+            <span class="text-[11px] text-ink-secondary">Caixa / PDV</span>
+          </button>
+        </div>
+
+        <form id="login-form" class="flex flex-col gap-4" onsubmit="return false;">
+          <label class="flex flex-col gap-1.5">
+            <span class="text-xs font-medium text-ink-primary">Operador</span>
+            <input id="login-email" type="text" value="mariana@mapcell.rj" class="w-full px-3.5 py-2.5 rounded-md bg-surface-subtle border border-surface-border text-sm text-ink-primary focus:bg-canvas-bg focus:border-brand-gold focus:ring-1 focus:ring-brand-gold focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="text-xs font-medium text-ink-primary">PIN de acesso</span>
+            <input id="login-pin" type="password" value="123456" placeholder="Digite seu PIN" class="w-full px-3.5 py-2.5 rounded-md bg-surface-subtle border border-surface-border text-sm text-ink-primary focus:bg-canvas-bg focus:border-brand-gold focus:ring-1 focus:ring-brand-gold focus:outline-none">
+          </label>
+
+          <button type="button" id="btn-login-submit" class="mt-2 w-full py-3 px-4 rounded-md bg-brand-gold hover:bg-brand-gold-hover text-brand-on-gold text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors">
+            <span>Acessar Mapcell ERP &amp; PDV</span>
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+
+        <p class="text-xs text-ink-secondary text-center">Atendimento: Segunda a Sexta 09:00–19:00 · Sábado 09:00–14:00</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== 2. SHELL UNIFICADO DO SISTEMA ==================== -->
+  <div id="app-shell" hidden class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra Lateral Escura MapCell (240px) -->
+    <aside class="w-full lg:w-60 shrink-0 bg-sidebar-bg text-sidebar-text border-b lg:border-b-0 lg:border-r border-sidebar-border flex flex-col justify-between">
+      <div>
+        <!-- Logo Oficial MapCell + Unidade -->
+        <div class="px-5 pt-6 pb-5 border-b border-sidebar-border flex flex-col gap-3">
+          <div class="flex flex-col">
+            <div class="flex items-baseline gap-0.5 select-none">
+              <span class="font-headline italic font-extrabold text-2xl tracking-tight text-white">Map</span>
+              <span class="font-headline italic font-extrabold text-2xl tracking-tight text-brand-gold">Cell</span>
+              <span class="text-xs text-sidebar-muted ml-0.5">®</span>
+            </div>
+            <span class="text-[10px] tracking-widest uppercase text-sidebar-text font-medium -mt-0.5">Reparo de Celulares</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs text-sidebar-muted">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">location_on</span>
+            <span>Vila Isabel · Rio de Janeiro</span>
+          </div>
+        </div>
+
+        <!-- Navegação Principal Unificada -->
+        <nav aria-label="Navegação principal" class="px-3 py-5 flex flex-col gap-6">
+          <div class="flex flex-col gap-1">
+            <p class="px-3 mb-1 text-[11px] font-semibold tracking-wider uppercase text-sidebar-muted">Principal</p>
+
+            <button type="button" data-nav="dashboard" class="nav-btn w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-md bg-sidebar-active-bg text-sidebar-active-text font-medium text-sm">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">grid_view</span>
+              <span>Visão geral</span>
+            </button>
+
+            <button type="button" data-nav="os" class="nav-btn w-full text-left flex items-center justify-between gap-3 px-3 py-2.5 rounded-md text-sidebar-text hover:bg-sidebar-hover transition-colors text-sm">
+              <span class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-lg text-sidebar-muted" aria-hidden="true">build</span>
+                <span>Ordens de serviço</span>
+              </span>
+              <span id="nav-os-count" class="px-2 py-0.5 rounded bg-sidebar-hover text-xs font-mono text-sidebar-text tabular-nums">14</span>
+            </button>
+
+            <button type="button" data-nav="clientes" class="nav-btn w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-md text-sidebar-text hover:bg-sidebar-hover transition-colors text-sm">
+              <span class="material-symbols-outlined text-lg text-sidebar-muted" aria-hidden="true">group</span>
+              <span>Clientes</span>
+            </button>
+
+            <button type="button" data-nav="estoque" class="nav-btn w-full text-left flex items-center justify-between gap-3 px-3 py-2.5 rounded-md text-sidebar-text hover:bg-sidebar-hover transition-colors text-sm">
+              <span class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-lg text-sidebar-muted" aria-hidden="true">inventory_2</span>
+                <span>Estoque</span>
+              </span>
+              <span id="nav-stock-crit" class="px-2 py-0.5 rounded bg-sidebar-hover text-xs font-mono text-brand-gold tabular-nums">3</span>
+            </button>
+
+            <button type="button" data-nav="pdv" class="nav-btn w-full text-left flex items-center justify-between gap-3 px-3 py-2.5 rounded-md text-sidebar-text hover:bg-sidebar-hover transition-colors text-sm">
+              <span class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-lg text-sidebar-muted" aria-hidden="true">desktop_windows</span>
+                <span>Frente de caixa · PDV</span>
+              </span>
+            </button>
+
+            <button type="button" data-nav="financeiro" class="nav-btn w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-md text-sidebar-text hover:bg-sidebar-hover transition-colors text-sm">
+              <span class="material-symbols-outlined text-lg text-sidebar-muted" aria-hidden="true">account_balance_wallet</span>
+              <span>Financeiro</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <p class="px-3 mb-1 text-[11px] font-semibold tracking-wider uppercase text-sidebar-muted">Gestão</p>
+
+            <button type="button" data-nav="relatorios" class="nav-btn w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-md text-sidebar-text hover:bg-sidebar-hover transition-colors text-sm">
+              <span class="material-symbols-outlined text-lg text-sidebar-muted" aria-hidden="true">monitoring</span>
+              <span>Relatórios</span>
+            </button>
+
+            <button type="button" data-nav="config" class="nav-btn w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-md text-sidebar-text hover:bg-sidebar-hover transition-colors text-sm">
+              <span class="material-symbols-outlined text-lg text-sidebar-muted" aria-hidden="true">tune</span>
+              <span>Configurações</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Rodapé do Operador Windows + Botão Sair -->
+      <div class="px-4 py-3.5 border-t border-sidebar-border flex items-center justify-between gap-2 text-xs text-sidebar-muted">
+        <span class="truncate">Boulevard 28 de Setembro, 373</span>
+        <button type="button" id="btn-logout-sidebar" class="inline-flex items-center gap-1 text-sidebar-text hover:text-brand-gold transition-colors shrink-0" title="Voltar para a tela de login">
+          <span class="material-symbols-outlined text-sm" aria-hidden="true">logout</span>
+          <span>Sair</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Área Principal Clara -->
+    <div class="flex-1 min-w-0 flex flex-col bg-canvas-bg">
+
+      <!-- Barra Superior Unificada -->
+      <header class="h-14 border-b border-surface-border px-6 flex items-center justify-between gap-4 bg-canvas-bg relative">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm">
+          <span class="text-ink-secondary">Minha loja</span>
+          <span class="material-symbols-outlined text-base text-ink-secondary" aria-hidden="true">chevron_right</span>
+          <span id="header-breadcrumb" class="font-semibold text-ink-primary">Visão geral</span>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <div class="relative w-56 sm:w-72">
+            <span class="material-symbols-outlined text-lg text-ink-secondary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search" type="search" placeholder="Buscar O.S., cliente ou peça..." class="w-full pl-9 pr-3 py-1.5 rounded-md bg-surface-subtle border border-surface-border text-sm text-ink-primary placeholder:text-ink-secondary focus:bg-canvas-bg focus:border-brand-gold focus:ring-1 focus:ring-brand-gold focus:outline-none">
+          </div>
+
+          <button type="button" id="btn-bell" aria-label="Notificações" class="w-9 h-9 rounded-md border border-surface-border flex items-center justify-center text-ink-secondary hover:text-ink-primary hover:bg-surface-subtle transition-colors relative">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-brand-gold absolute top-1.5 right-1.5"></span>
+          </button>
+
+          <button type="button" id="btn-user-avatar" aria-label="Operador conectado" class="h-9 px-2.5 rounded-md bg-sidebar-bg text-white text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-sidebar-hover transition-colors">
+            <span id="top-user-initials">MC</span>
+            <span class="hidden sm:inline text-sidebar-muted font-normal" id="top-user-short">Mariana</span>
+          </button>
+        </div>
+
+        <!-- Popover de Notificações -->
+        <div id="notif-popover" hidden class="absolute right-6 top-14 mt-1 w-80 bg-canvas-bg border border-surface-border rounded-lg shadow-lg z-40 p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-surface-border pb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-ink-secondary">Alertas do turno</span>
+            <button type="button" id="btn-close-notif" class="text-xs text-ink-secondary hover:text-ink-primary">Fechar</button>
+          </div>
+          <div class="flex flex-col divide-y divide-surface-border text-xs">
+            <button type="button" data-jump="os" class="notif-jump py-2 text-left hover:bg-surface-subtle px-1 rounded">
+              <p class="font-semibold text-status-red-text">OS-4119 atrasada na bancada</p>
+              <p class="text-ink-secondary">Xiaomi Redmi Note 12 · Conector USB-C</p>
+            </button>
+            <button type="button" data-jump="estoque" class="notif-jump py-2 text-left hover:bg-surface-subtle px-1 rounded">
+              <p class="font-semibold text-status-amber-text">3 peças abaixo do mínimo</p>
+              <p class="text-ink-secondary">Tela iPhone 13 OLED, Bateria A54, Vidro 14 Pro</p>
+            </button>
+            <button type="button" data-jump="pdv" class="notif-jump py-2 text-left hover:bg-surface-subtle px-1 rounded">
+              <p class="font-semibold text-status-green-text">OS-4125 pronta para pagamento</p>
+              <p class="text-ink-secondary">Camila Ferreira · R$ 890,00</p>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- ==================== CONTEÚDO PRINCIPAL (8 MÓDULOS) ==================== -->
+      <main class="flex-1 p-6 lg:p-8 flex flex-col gap-8">
+
+        <!-- ==================== VIEW 1: VISÃO GERAL ==================== -->
+        <section data-panel="dashboard" class="app-view flex flex-col gap-8">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h1 class="font-headline text-2xl font-bold text-ink-primary tracking-tight">Visão geral</h1>
+              <p class="text-sm text-ink-secondary">Operação de hoje · Sexta-feira, 11 de dezembro de 2026 · Vila Isabel</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" id="dash-open-pdv" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-surface-border bg-canvas-bg hover:bg-surface-subtle text-ink-primary text-sm font-medium transition-colors">
+                <span class="material-symbols-outlined text-lg text-ink-secondary" aria-hidden="true">point_of_sale</span>
+                <span>Abrir PDV (F2)</span>
+              </button>
+              <button type="button" class="open-nova-os-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-brand-gold hover:bg-brand-gold-hover text-brand-on-gold text-sm font-semibold transition-colors">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">add</span>
+                <span>Nova O.S. (F4)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Cards KPI -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <article class="border border-surface-border rounded-lg p-5 bg-canvas-bg flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-ink-secondary">Faturamento do dia</span>
+                <span class="material-symbols-outlined text-lg text-ink-secondary" aria-hidden="true">payments</span>
+              </div>
+              <p class="font-headline text-2xl font-bold text-ink-primary tabular-nums">R$ 4.820,00</p>
+              <p class="text-xs text-status-green-text font-medium">+14% vs. ontem · 18 atendimentos</p>
+            </article>
+            <article class="border border-surface-border rounded-lg p-5 bg-canvas-bg flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-ink-secondary">Ordens de Serviço ativas</span>
+                <span class="material-symbols-outlined text-lg text-ink-secondary" aria-hidden="true">build_circle</span>
+              </div>
+              <p class="font-headline text-2xl font-bold text-ink-primary tabular-nums">14</p>
+              <p class="text-xs text-ink-secondary">8 em bancada · 4 prontas · 2 aguardando</p>
+            </article>
+            <article class="border border-surface-border rounded-lg p-5 bg-canvas-bg flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-ink-secondary">Ticket médio (Loja)</span>
+                <span class="material-symbols-outlined text-lg text-ink-secondary" aria-hidden="true">receipt_long</span>
+              </div>
+              <p class="font-headline text-2xl font-bold text-ink-primary tabular-nums">R$ 267,70</p>
+              <p class="text-xs text-ink-secondary">Meta diária: R$ 250,00</p>
+            </article>
+            <article class="border border-surface-border rounded-lg p-5 bg-canvas-bg flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-ink-secondary">Peças em nível crítico</span>
+                <span class="material-symbols-outlined text-lg text-status-amber-text" aria-hidden="true">warning</span>
+              </div>
+              <p class="font-headline text-2xl font-bold text-ink-primary tabular-nums">3</p>
+              <p class="text-xs text-status-amber-text font-medium">Tela iPhone 13 OLED · Bateria A54</p>
+            </article>
+          </div>
+
+          <!-- Grid Principal -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-8 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="font-headline text-base font-semibold text-ink-primary">Ordens de Serviço em andamento</h2>
+                <div class="inline-flex items-center gap-1 p-1 rounded-md bg-surface-subtle border border-surface-border" role="tablist">
+                  <button type="button" data-filter="all" class="dash-filter-tab px-3 py-1 rounded text-xs font-medium bg-canvas-bg text-ink-primary border border-surface-border">Todos</button>
+                  <button type="button" data-filter="bancada" class="dash-filter-tab px-3 py-1 rounded text-xs font-medium text-ink-secondary hover:text-ink-primary">Bancada</button>
+                  <button type="button" data-filter="balcao" class="dash-filter-tab px-3 py-1 rounded text-xs font-medium text-ink-secondary hover:text-ink-primary">Balcão</button>
+                  <button type="button" data-filter="caixa" class="dash-filter-tab px-3 py-1 rounded text-xs font-medium text-ink-secondary hover:text-ink-primary">Caixa</button>
+                </div>
+              </div>
+
+              <div class="border border-surface-border rounded-lg overflow-x-auto bg-canvas-bg">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-surface-subtle border-b border-surface-border">
+                    <tr>
+                      <th scope="col" class="px-4 py-3 text-xs font-semibold text-ink-secondary">O.S.</th>
+                      <th scope="col" class="px-4 py-3 text-xs font-semibold text-ink-secondary">Aparelho e serviço</th>
+                      <th scope="col" class="px-4 py-3 text-xs font-semibold text-ink-secondary">Cliente</th>
+                      <th scope="col" class="px-4 py-3 text-xs font-semibold text-ink-secondary">Setor</th>
+                      <th scope="col" class="px-4 py-3 text-xs font-semibold text-ink-secondary">Status</th>
+                      <th scope="col" class="px-4 py-3 text-xs font-semibold text-ink-secondary text-right">Valor</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dash-os-rows" class="divide-y divide-surface-border text-sm">
+                    <tr data-sector="bancada" data-os="OS-4128" class="dash-os-row cursor-pointer hover:bg-surface-subtle transition-colors">
+                      <td class="px-4 py-3.5 font-mono text-xs text-ink-primary whitespace-nowrap tabular-nums">OS-4128</td>
+                      <td class="px-4 py-3.5">
+                        <p class="font-medium text-ink-primary">iPhone 13 Pro — Troca de vidro OCA</p>
+                        <p class="text-xs text-ink-secondary">Previsto: 15:30 · Fast Repair</p>
+                      </td>
+                      <td class="px-4 py-3.5 text-ink-primary whitespace-nowrap">Rafael Mendes</td>
+                      <td class="px-4 py-3.5 text-xs text-ink-secondary whitespace-nowrap">Bancada · Téc. Lucas</td>
+                      <td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-status-blue-bg text-status-blue-text">Em bancada</span></td>
+                      <td class="px-4 py-3.5 text-right font-mono text-xs text-ink-primary whitespace-nowrap tabular-nums">R$ 680,00</td>
+                    </tr>
+                    <tr data-sector="caixa" data-os="OS-4125" class="dash-os-row cursor-pointer hover:bg-surface-subtle transition-colors">
+                      <td class="px-4 py-3.5 font-mono text-xs text-ink-primary whitespace-nowrap tabular-nums">OS-4125</td>
+                      <td class="px-4 py-3.5">
+                        <p class="font-medium text-ink-primary">Samsung Galaxy S23 — Troca de tela OLED</p>
+                        <p class="text-xs text-ink-secondary">Testado às 13:40</p>
+                      </td>
+                      <td class="px-4 py-3.5 text-ink-primary whitespace-nowrap">Camila Ferreira</td>
+                      <td class="px-4 py-3.5 text-xs text-ink-secondary whitespace-nowrap">Caixa · Pedro</td>
+                      <td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-status-green-bg text-status-green-text">Pronto p/ retirada</span></td>
+                      <td class="px-4 py-3.5 text-right font-mono text-xs text-ink-primary whitespace-nowrap tabular-nums">R$ 890,00</td>
+                    </tr>
+                    <tr data-sector="bancada" data-os="OS-4121" class="dash-os-row cursor-pointer hover:bg-surface-subtle transition-colors">
+                      <td class="px-4 py-3.5 font-mono text-xs text-ink-primary whitespace-nowrap tabular-nums">OS-4121</td>
+                      <td class="px-4 py-3.5">
+                        <p class="font-medium text-ink-primary">iPhone 12 — Reparo avançado em placa</p>
+                        <p class="text-xs text-ink-secondary">Aguardando CI de carga</p>
+                      </td>
+                      <td class="px-4 py-3.5 text-ink-primary whitespace-nowrap">Bruno Almeida</td>
+                      <td class="px-4 py-3.5 text-xs text-ink-secondary whitespace-nowrap">Bancada · Téc. Lucas</td>
+                      <td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-status-amber-bg text-status-amber-text">Aguardando peça</span></td>
+                      <td class="px-4 py-3.5 text-right font-mono text-xs text-ink-primary whitespace-nowrap tabular-nums">R$ 540,00</td>
+                    </tr>
+                    <tr data-sector="balcao" data-os="OS-4130" class="dash-os-row cursor-pointer hover:bg-surface-subtle transition-colors">
+                      <td class="px-4 py-3.5 font-mono text-xs text-ink-primary whitespace-nowrap tabular-nums">OS-4130</td>
+                      <td class="px-4 py-3.5">
+                        <p class="font-medium text-ink-primary">Motorola Edge 40 — Troca de bateria</p>
+                        <p class="text-xs text-ink-secondary">Entrada às 14:15 · Balcão</p>
+                      </td>
+                      <td class="px-4 py-3.5 text-ink-primary whitespace-nowrap">Juliana Ribeiro</td>
+                      <td class="px-4 py-3.5 text-xs text-ink-secondary whitespace-nowrap">Balcão · Mariana</td>
+                      <td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-status-blue-bg text-status-blue-text">Triagem</span></td>
+                      <td class="px-4 py-3.5 text-right font-mono text-xs text-ink-primary whitespace-nowrap tabular-nums">R$ 260,00</td>
+                    </tr>
+                    <tr data-sector="bancada" data-os="OS-4119" class="dash-os-row cursor-pointer hover:bg-surface-subtle transition-colors">
+                      <td class="px-4 py-3.5 font-mono text-xs text-ink-primary whitespace-nowrap tabular-nums">OS-4119</td>
+                      <td class="px-4 py-3.5">
+                        <p class="font-medium text-ink-primary">Xiaomi Redmi Note 12 — Conector USB-C</p>
+                        <p class="text-xs text-status-red-text">Prazo venceu às 13:00</p>
+                      </td>
+                      <td class="px-4 py-3.5 text-ink-primary whitespace-nowrap">Thiago Nogueira</td>
+                      <td class="px-4 py-3.5 text-xs text-ink-secondary whitespace-nowrap">Bancada · Téc. André</td>
+                      <td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-status-red-bg text-status-red-text">Atrasado</span></td>
+                      <td class="px-4 py-3.5 text-right font-mono text-xs text-ink-primary whitespace-nowrap tabular-nums">R$ 180,00</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <aside class="lg:col-span-4 flex flex-col gap-5">
+              <div class="border border-surface-border rounded-lg p-5 bg-canvas-bg flex flex-col gap-4">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h2 class="font-headline text-base font-semibold text-ink-primary">Frente de Caixa · PDV</h2>
+                    <p class="text-xs text-ink-secondary">Caixa #01 · Operador Pedro</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-status-green-bg text-status-green-text text-xs font-medium shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-status-green-text"></span>
+                    <span>Aberto</span>
+                  </span>
+                </div>
+                <div class="flex flex-col divide-y divide-surface-border text-sm">
+                  <div class="py-2 flex items-center justify-between"><span class="text-ink-secondary">Pix (QR Code loja)</span><span class="font-mono text-ink-primary tabular-nums">R$ 2.190,00</span></div>
+                  <div class="py-2 flex items-center justify-between"><span class="text-ink-secondary">Cartão Crédito / Débito</span><span class="font-mono text-ink-primary tabular-nums">R$ 1.980,00</span></div>
+                  <div class="py-2 flex items-center justify-between"><span class="text-ink-secondary">Dinheiro em gaveta</span><span class="font-mono text-ink-primary tabular-nums">R$ 650,00</span></div>
+                </div>
+                <div class="pt-3 border-t border-surface-border flex items-center justify-between gap-2">
+                  <span class="text-xs font-medium text-ink-secondary whitespace-nowrap">Gaveta: R$ 950,00</span>
+                  <button type="button" class="open-fechar-caixa px-3 py-1.5 rounded-md border border-surface-border text-xs font-medium text-ink-primary hover:bg-surface-subtle transition-colors whitespace-nowrap">Fechar caixa</button>
+                </div>
+              </div>
+
+              <div class="border border-surface-border rounded-lg p-5 bg-canvas-bg flex flex-col gap-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h2 class="font-headline text-base font-semibold text-ink-primary">Alertas de Estoque</h2>
+                    <p class="text-xs text-ink-secondary">Peças abaixo do mínimo</p>
+                  </div>
+                  <span class="material-symbols-outlined text-lg text-status-amber-text" aria-hidden="true">inventory</span>
+                </div>
+                <ul class="flex flex-col gap-2.5 text-sm">
+                  <li class="flex items-center justify-between gap-2"><span class="text-ink-primary">Tela iPhone 13 OLED</span><span class="font-mono text-xs text-status-red-text font-medium tabular-nums">1 un.</span></li>
+                  <li class="flex items-center justify-between gap-2"><span class="text-ink-primary">Bateria Samsung A54 Orig.</span><span class="font-mono text-xs text-status-amber-text font-medium tabular-nums">2 un.</span></li>
+                  <li class="flex items-center justify-between gap-2"><span class="text-ink-primary">Vidro OCA iPhone 14 Pro</span><span class="font-mono text-xs text-status-red-text font-medium tabular-nums">1 un.</span></li>
+                </ul>
+                <div class="pt-3 border-t border-surface-border flex justify-end">
+                  <button type="button" id="dash-go-stock-crit" class="px-3 py-1.5 rounded-md border border-surface-border text-xs font-medium text-ink-primary hover:bg-surface-subtle transition-colors">Gerar pedido de reposição</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: ORDENS DE SERVIÇO ==================== -->
+        <section data-panel="os" hidden class="app-view flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h1 class="font-headline text-2xl font-bold text-ink-primary tracking-tight">Ordens de Serviço (O.S.)</h1>
+              <p class="text-sm text-ink-secondary">Recepção de balcão, diagnóstico técnico, checklist de entrada e aprovação no WhatsApp</p>
+            </div>
+            <button type="button" class="open-nova-os-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-brand-gold hover:bg-brand-gold-hover text-brand-on-gold text-sm font-semibold transition-colors">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">add</span>
+              <span>Nova O.S.</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-5 flex flex-col gap-4">
+              <div class="inline-flex flex-nowrap items-center gap-1 p-1 rounded-md bg-surface-subtle border border-surface-border overflow-x-auto" role="tablist">
+                <button type="button" data-status="all" class="os-tab whitespace-nowrap px-3 py-1 rounded text-xs font-medium bg-canvas-bg text-ink-primary border border-surface-border">Todas (5)</button>
+                <button type="button" data-status="triagem" class="os-tab whitespace-nowrap px-3 py-1 rounded text-xs font-medium text-ink-secondary hover:text-ink-primary">Triagem (1)</button>
+                <button type="button" data-status="bancada" class="os-tab whitespace-nowrap px-3 py-1 rounded text-xs font-medium text-ink-secondary hover:text-ink-primary">Em bancada (3)</button>
+                <button type="button" data-status="pronta" class="os-tab whitespace-nowrap px-3 py-1 rounded text-xs font-medium text-ink-secondary hover:text-ink-primary">Prontas (1)</button>
+              </div>
+
+              <div id="os-cards-list" class="flex flex-col gap-2.5">
+                <button type="button" data-status="bancada" data-os="OS-4128" data-device="Apple iPhone 13 Pro (256GB Grafite)" data-imei="356982104481920" data-client="Rafael Mendes · (21) 99412-8830" data-service="Troca de vidro frontal com laminação OCA mantendo display original" data-tech="Téc. Lucas (Bancada Placas &amp; OCA)" data-price="680.00" data-price-fmt="R$ 680,00" data-badge="Em bancada" class="os-card text-left border border-brand-gold bg-brand-gold-tint rounded-lg p-4 transition-colors flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-xs font-semibold text-ink-primary">OS-4128</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-status-blue-bg text-status-blue-text">Em bancada</span>
+                  </div>
+                  <p class="text-sm font-semibold text-ink-primary">iPhone 13 Pro — Troca de vidro OCA</p>
+                  <div class="flex items-center justify-between text-xs text-ink-secondary"><span>Rafael Mendes</span><span class="font-mono font-medium text-ink-primary tabular-nums">R$ 680,00</span></div>
+                </button>
+
+                <button type="button" data-status="pronta" data-os="OS-4125" data-device="Samsung Galaxy S23 (128GB Preto)" data-imei="358120947712044" data-client="Camila Ferreira · (21) 98741-2204" data-service="Substituição de módulo display OLED original + vedação" data-tech="Téc. André (Telas &amp; Bateria)" data-price="890.00" data-price-fmt="R$ 890,00" data-badge="Pronto p/ retirada" class="os-card text-left border border-surface-border bg-canvas-bg hover:bg-surface-subtle rounded-lg p-4 transition-colors flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-xs font-semibold text-ink-primary">OS-4125</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-status-green-bg text-status-green-text">Pronto p/ retirada</span>
+                  </div>
+                  <p class="text-sm font-semibold text-ink-primary">Samsung Galaxy S23 — Troca de tela OLED</p>
+                  <div class="flex items-center justify-between text-xs text-ink-secondary"><span>Camila Ferreira</span><span class="font-mono font-medium text-ink-primary tabular-nums">R$ 890,00</span></div>
+                </button>
+
+                <button type="button" data-status="bancada" data-os="OS-4121" data-device="Apple iPhone 12 (128GB Azul)" data-imei="354019283746512" data-client="Bruno Almeida · (21) 97103-4491" data-service="Reparo avançado em placa lógica — substituição de CI de carga" data-tech="Téc. Lucas (Bancada Placas &amp; OCA)" data-price="540.00" data-price-fmt="R$ 540,00" data-badge="Aguardando peça" class="os-card text-left border border-surface-border bg-canvas-bg hover:bg-surface-subtle rounded-lg p-4 transition-colors flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-xs font-semibold text-ink-primary">OS-4121</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-status-amber-bg text-status-amber-text">Aguardando peça</span>
+                  </div>
+                  <p class="text-sm font-semibold text-ink-primary">iPhone 12 — Reparo avançado em placa</p>
+                  <div class="flex items-center justify-between text-xs text-ink-secondary"><span>Bruno Almeida</span><span class="font-mono font-medium text-ink-primary tabular-nums">R$ 540,00</span></div>
+                </button>
+
+                <button type="button" data-status="triagem" data-os="OS-4130" data-device="Motorola Edge 40 (256GB)" data-imei="359281740192837" data-client="Juliana Ribeiro · (21) 98219-0032" data-service="Troca de bateria original + limpeza interna" data-tech="Balcão · Mariana (Triagem)" data-price="260.00" data-price-fmt="R$ 260,00" data-badge="Triagem" class="os-card text-left border border-surface-border bg-canvas-bg hover:bg-surface-subtle rounded-lg p-4 transition-colors flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-xs font-semibold text-ink-primary">OS-4130</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-status-blue-bg text-status-blue-text">Triagem</span>
+                  </div>
+                  <p class="text-sm font-semibold text-ink-primary">Motorola Edge 40 — Troca de bateria</p>
+                  <div class="flex items-center justify-between text-xs text-ink-secondary"><span>Juliana Ribeiro</span><span class="font-mono font-medium text-ink-primary tabular-nums">R$ 260,00</span></div>
+                </button>
+
+                <button type="button" data-status="bancada" data-os="OS-4119" data-device="Xiaomi Redmi Note 12 (128GB)" data-imei="864920192837461" data-client="Thiago Nogueira · (21) 96521-7710" data-service="Substituição de conector de carga USB-C + teste de corrente" data-tech="Téc. André (Telas &amp; Bateria)" data-price="180.00" data-price-fmt="R$ 180,00" data-badge="Atrasado" class="os-card text-left border border-surface-border bg-canvas-bg hover:bg-surface-subtle rounded-lg p-4 transition-colors flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-xs font-semibold text-ink-primary">OS-4119</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-status-red-bg text-status-red-text">Atrasado</span>
+                  </div>
+                  <p class="text-sm font-semibold text-ink-primary">Xiaomi Redmi Note 12 — Conector USB-C</p>
+                  <div class="flex items-center justify-between text-xs text-ink-secondary"><span>Thiago Nogueira</span><span class="font-mono font-medium text-ink-primary tabular-nums">R$ 180,00</span></div>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 border border-surface-border rounded-lg p-6 bg-canvas-bg flex flex-col gap-5">
+              <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-surface-border">
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center gap-2.5">
+                    <h2 id="detail-os" class="font-headline text-xl font-bold text-ink-primary font-mono">OS-4128</h2>
+                    <span id="detail-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-status-blue-bg text-status-blue-text">Em bancada</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-surface-subtle border border-surface-border text-ink-secondary">Fast Repair · 1h</span>
+                  </div>
+                  <p class="text-xs text-ink-secondary">Entrada: 11/12/2026 às 14:10 · Previsão de entrega: 15:30</p>
+                </div>
+                <div class="text-right">
+                  <span class="text-xs text-ink-secondary block">Orçamento</span>
+                  <span id="detail-price" class="font-headline text-xl font-bold text-ink-primary tabular-nums">R$ 680,00</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-surface-subtle border border-surface-border rounded-lg p-4 flex flex-col gap-1.5">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">Cliente e Recepção</span>
+                  <p id="detail-client" class="text-sm font-semibold text-ink-primary">Rafael Mendes · (21) 99412-8830</p>
+                  <p class="text-xs text-ink-secondary">Atendente: Mariana · Garantia: 90 dias</p>
+                </div>
+                <div class="bg-surface-subtle border border-surface-border rounded-lg p-4 flex flex-col gap-1.5">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">Aparelho e IMEI</span>
+                  <p id="detail-device" class="text-sm font-semibold text-ink-primary">Apple iPhone 13 Pro (256GB Grafite)</p>
+                  <p class="text-xs text-ink-secondary font-mono tabular-nums">IMEI: <span id="detail-imei">356982104481920</span> · Senha: 4820</p>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-2.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-ink-secondary">Checklist de entrada no balcão</span>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+                  <label class="flex items-center gap-2 p-2.5 rounded-md border border-surface-border bg-canvas-bg cursor-pointer"><input type="checkbox" checked class="rounded border-surface-border text-brand-gold focus:ring-brand-gold"><span class="text-ink-primary">Liga / dá vídeo</span></label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-md border border-surface-border bg-canvas-bg cursor-pointer"><input type="checkbox" checked class="rounded border-surface-border text-brand-gold focus:ring-brand-gold"><span class="text-ink-primary">Touch / Face ID</span></label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-md border border-surface-border bg-canvas-bg cursor-pointer"><input type="checkbox" checked class="rounded border-surface-border text-brand-gold focus:ring-brand-gold"><span class="text-ink-primary">Câmeras F/T</span></label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-md border border-surface-border bg-canvas-bg cursor-pointer"><input type="checkbox" checked class="rounded border-surface-border text-brand-gold focus:ring-brand-gold"><span class="text-ink-primary">Áudio e microfone</span></label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-md border border-surface-border bg-canvas-bg cursor-pointer"><input type="checkbox" checked class="rounded border-surface-border text-brand-gold focus:ring-brand-gold"><span class="text-ink-primary">Carga / conector</span></label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-md border border-surface-border bg-canvas-bg cursor-pointer"><input type="checkbox" checked class="rounded border-surface-border text-brand-gold focus:ring-brand-gold"><span class="text-ink-primary">Vidro trincado</span></label>
+                </div>
+              </div>
+
+              <div class="border border-surface-border rounded-lg p-4 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-ink-secondary">Laudo e serviço técnico</span>
+                  <span id="detail-tech" class="text-xs font-medium text-status-blue-text">Téc. Lucas (Bancada Placas &amp; OCA)</span>
+                </div>
+                <p id="detail-service" class="text-sm text-ink-primary">Troca de vidro frontal com laminação OCA mantendo display original</p>
+              </div>
+
+              <div class="pt-2 border-t border-surface-border flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" id="os-btn-print" class="px-3.5 py-2 rounded-md border border-surface-border bg-canvas-bg text-ink-primary text-xs font-medium hover:bg-surface-subtle transition-colors">Imprimir via</button>
+                  <button type="button" id="os-btn-cycle" class="px-3.5 py-2 rounded-md border border-surface-border bg-canvas-bg text-ink-primary text-xs font-medium hover:bg-surface-subtle transition-colors">Atualizar status</button>
+                  <button type="button" id="os-btn-pdv" class="px-3.5 py-2 rounded-md border border-surface-border bg-canvas-bg text-ink-primary text-xs font-medium hover:bg-surface-subtle transition-colors">Enviar p/ PDV</button>
+                </div>
+                <button type="button" id="os-btn-wpp" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-brand-gold hover:bg-brand-gold-hover text-brand-on-gold text-sm font-semibold transition-colors">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">chat</span>
+                  <span>Enviar orçamento no WhatsApp</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: CLIENTES ==================== -->
+        <section data-panel="clientes" hidden class="app-view flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h1 class="font-headline text-2xl font-bold text-ink-primary tracking-tight">Clientes e Histórico de Aparelhos</h1>
+              <p class="text-sm text-ink-secondary">Cadastro de clientes, endereço de entrega, IMEI vinculado, garantia ativa e histórico no PDV</p>
+            </div>
+            <button type="button" id="btn-new-client" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-brand-gold hover:bg-brand-gold-hover text-brand-on-gold text-sm font-semibold transition-colors">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">person_add</span>
+              <span>Novo cliente</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-5 flex flex-col gap-3">
+              <div class="inline-flex flex-nowrap items-center gap-1 p-1 rounded-md bg-surface-subtle border border-surface-border overflow-x-auto" role="tablist">
+                <button type="button" data-filter="all" class="client-tab whitespace-nowrap px-3 py-1 rounded text-xs font-medium bg-canvas-bg text-ink-primary border border-surface-border">Todos (5)</button>
+                <button type="button" data-filter="garantia" class="client-tab whitespace-nowrap px-3 py-1 rounded text-xs font-medium text-ink-secondary hover:text-ink-primary">Em garantia (3)</button>
+                <button type="button" data-filter="recorrente" class="client-tab whitespace-nowrap px-3 py-1 rounded text-xs font-medium text-ink-secondary hover:text-ink-primary">Recorrentes (2)</button>
+              </div>
+
+              <div id="client-cards-list" class="flex flex-col gap-2.5">
+                <button type="button" data-filter="garantia" data-initials="CF" data-name="Camila Ferreira" data-meta="Cliente desde 03/2024 · Vila Isabel · (21) 98741-2204" data-total="R$ 1.340,00" data-os="2 O.S." data-visit="Hoje, 13:40" data-device="Samsung Galaxy S23 (128GB Preto)" data-imei="358120947712044" class="client-card text-left border border-brand-gold bg-brand-gold-tint rounded-lg p-4 transition-colors flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-9 h-9 rounded-full bg-canvas-bg border border-brand-gold text-ink-primary text-xs font-semibold inline-flex items-center justify-center shrink-0">CF</span>
+                    <div class="min-w-0"><p class="text-sm font-semibold text-ink-primary truncate">Camila Ferreira</p><p class="text-xs text-ink-secondary truncate">(21) 98741-2204 · Vila Isabel</p></div>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-status-green-bg text-status-green-text shrink-0">Garantia 90d</span>
+                </button>
+
+                <button type="button" data-filter="recorrente" data-initials="RM" data-name="Rafael Mendes" data-meta="Cliente desde 09/2023 · Vila Isabel · (21) 99412-8830" data-total="R$ 2.150,00" data-os="3 O.S." data-visit="Hoje, 14:10" data-device="Apple iPhone 13 Pro (256GB Grafite)" data-imei="356982104481920" class="client-card text-left border border-surface-border bg-canvas-bg hover:bg-surface-subtle rounded-lg p-4 transition-colors flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-9 h-9 rounded-full bg-surface-subtle border border-surface-border text-ink-primary text-xs font-semibold inline-flex items-center justify-center shrink-0">RM</span>
+                    <div class="min-w-0"><p class="text-sm font-semibold text-ink-primary truncate">Rafael Mendes</p><p class="text-xs text-ink-secondary truncate">(21) 99412-8830 · Vila Isabel</p></div>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-status-blue-bg text-status-blue-text shrink-0">Em bancada</span>
+                </button>
+
+                <button type="button" data-filter="recorrente" data-initials="BA" data-name="Bruno Almeida" data-meta="Cliente desde 11/2024 · Tijuca · (21) 97103-4491" data-total="R$ 720,00" data-os="2 O.S." data-visit="Ontem, 17:20" data-device="Apple iPhone 12 (128GB Azul)" data-imei="354019283746512" class="client-card text-left border border-surface-border bg-canvas-bg hover:bg-surface-subtle rounded-lg p-4 transition-colors flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-9 h-9 rounded-full bg-surface-subtle border border-surface-border text-ink-primary text-xs font-semibold inline-flex items-center justify-center shrink-0">BA</span>
+                    <div class="min-w-0"><p class="text-sm font-semibold text-ink-primary truncate">Bruno Almeida</p><p class="text-xs text-ink-secondary truncate">(21) 97103-4491 · Tijuca</p></div>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-status-amber-bg text-status-amber-text shrink-0">Aguardando</span>
+                </button>
+
+                <button type="button" data-filter="garantia" data-initials="JR" data-name="Juliana Ribeiro" data-meta="Cliente desde 01/2024 · Vila Isabel · (21) 98219-0032" data-total="R$ 980,00" data-os="4 O.S." data-visit="Hoje, 14:15" data-device="Motorola Edge 40 (256GB)" data-imei="359281740192837" class="client-card text-left border border-surface-border bg-canvas-bg hover:bg-surface-subtle rounded-lg p-4 transition-colors flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-9 h-9 rounded-full bg-surface-subtle border border-surface-border text-ink-primary text-xs font-semibold inline-flex items-center justify-center shrink-0">JR</span>
+                    <div class="min-w-0"><p class="text-sm font-semibold text-ink-primary truncate">Juliana Ribeiro</p><p class="text-xs text-ink-secondary truncate">(21) 98219-0032 · Vila Isabel</p></div>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-status-green-bg text-status-green-text shrink-0">Garantia 90d</span>
+                </button>
+
+                <button type="button" data-filter="garantia" data-initials="MP" data-name="Marcos Paulo" data-meta="Cliente desde 06/2025 · Maracanã · (21) 99108-5512" data-total="R$ 410,00" data-os="2 O.S." data-visit="10/12/2026" data-device="Apple iPhone 11 (64GB Branco)" data-imei="352910485712309" class="client-card text-left border border-surface-border bg-canvas-bg hover:bg-surface-subtle rounded-lg p-4 transition-colors flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-9 h-9 rounded-full bg-surface-subtle border border-surface-border text-ink-primary text-xs font-semibold inline-flex items-center justify-center shrink-0">MP</span>
+                    <div class="min-w-0"><p class="text-sm font-semibold text-ink-primary truncate">Marcos Paulo</p><p class="text-xs text-ink-secondary truncate">(21) 99108-5512 · Maracanã</p></div>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-status-green-bg text-status-green-text shrink-0">Garantia 90d</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 border border-surface-border rounded-lg p-6 bg-canvas-bg flex flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-surface-border">
+                <div class="flex items-center gap-3.5">
+                  <span id="c-initials" class="w-12 h-12 rounded-full bg-surface-subtle border border-surface-border text-ink-primary text-base font-bold inline-flex items-center justify-center shrink-0">CF</span>
+                  <div>
+                    <h2 id="c-name" class="font-headline text-xl font-bold text-ink-primary">Camila Ferreira</h2>
+                    <p id="c-meta" class="text-xs text-ink-secondary">Cliente desde 03/2024 · Vila Isabel · (21) 98741-2204</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="client-btn-wpp" class="px-3 py-2 rounded-md border border-surface-border bg-canvas-bg text-ink-primary text-xs font-medium hover:bg-surface-subtle transition-colors inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-base text-status-green-text" aria-hidden="true">chat</span>
+                    <span>WhatsApp</span>
+                  </button>
+                  <button type="button" id="client-btn-new-os" class="px-3.5 py-2 rounded-md bg-brand-gold hover:bg-brand-gold-hover text-brand-on-gold text-xs font-semibold transition-colors inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">add</span>
+                    <span>Nova O.S.</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3">
+                <div class="bg-surface-subtle border border-surface-border rounded-lg p-3.5"><span class="text-[11px] font-medium text-ink-secondary block">Total em loja</span><span id="c-total" class="font-headline text-lg font-bold text-ink-primary tabular-nums">R$ 1.340,00</span></div>
+                <div class="bg-surface-subtle border border-surface-border rounded-lg p-3.5"><span class="text-[11px] font-medium text-ink-secondary block">Ordens de Serviço</span><span id="c-os" class="font-headline text-lg font-bold text-ink-primary tabular-nums">2 O.S.</span></div>
+                <div class="bg-surface-subtle border border-surface-border rounded-lg p-3.5"><span class="text-[11px] font-medium text-ink-secondary block">Última visita</span><span id="c-visit" class="font-headline text-lg font-bold text-ink-primary tabular-nums">Hoje, 13:40</span></div>
+              </div>
+
+              <div class="border border-surface-border rounded-lg p-4 flex flex-col gap-1.5">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">Aparelho principal cadastrado</span>
+                <p id="c-device" class="text-sm font-semibold text-ink-primary">Samsung Galaxy S23 (128GB Preto)</p>
+                <p class="text-xs text-ink-secondary font-mono tabular-nums">IMEI: <span id="c-imei">358120947712044</span></p>
+              </div>
+
+              <form id="client-addr-form" class="border border-surface-border rounded-lg p-4 flex flex-col gap-3 bg-surface-subtle">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">Endereço para entrega / nota</span>
+                  <button type="submit" class="px-2.5 py-1 rounded border border-surface-border bg-canvas-bg text-xs font-medium text-ink-primary hover:bg-brand-gold-tint hover:border-brand-gold transition-colors">Salvar endereço</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                  <label class="sm:col-span-4 flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">CEP</span><input id="c-cep" type="text" value="20551-031" class="w-full px-2.5 py-1.5 rounded-md bg-canvas-bg border border-surface-border text-xs font-mono text-ink-primary focus:border-brand-gold focus:ring-1 focus:ring-brand-gold focus:outline-none"></label>
+                  <label class="sm:col-span-8 flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">Rua / Número / Complemento</span><input id="c-street" type="text" value="Boulevard 28 de Setembro, 310 — Apt 402" class="w-full px-2.5 py-1.5 rounded-md bg-canvas-bg border border-surface-border text-xs text-ink-primary focus:border-brand-gold focus:ring-1 focus:ring-brand-gold focus:outline-none"></label>
+                  <label class="sm:col-span-5 flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">Bairro</span><input id="c-neighborhood" type="text" value="Vila Isabel" class="w-full px-2.5 py-1.5 rounded-md bg-canvas-bg border border-surface-border text-xs text-ink-primary focus:border-brand-gold focus:ring-1 focus:ring-brand-gold focus:outline-none"></label>
+                  <label class="sm:col-span-7 flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">Cidade / UF</span><input id="c-city" type="text" value="Rio de Janeiro - RJ" class="w-full px-2.5 py-1.5 rounded-md bg-canvas-bg border border-surface-border text-xs text-ink-primary focus:border-brand-gold focus:ring-1 focus:ring-brand-gold focus:outline-none"></label>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: ESTOQUE ==================== -->
+        <section data-panel="estoque" hidden class="app-view flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h1 class="font-headline text-2xl font-bold text-ink-primary tracking-tight">Estoque de Peças e Acessórios</h1>
+              <p class="text-sm text-ink-secondary">Controle de telas, vidros OCA, baterias, insumos de bancada e acessórios do PDV</p>
+            </div>
+            <button type="button" id="btn-new-part" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-brand-gold hover:bg-brand-gold-hover text-brand-on-gold text-sm font-semibold transition-colors">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">add</span>
+              <span>Nova peça</span>
+            </button>
+          </div>
+
+          <div class="inline-flex flex-nowrap items-center gap-1 p-1 rounded-md bg-surface-subtle border border-surface-border overflow-x-auto self-start" role="tablist">
+            <button type="button" data-cat="all" class="stock-tab whitespace-nowrap px-3 py-1 rounded text-xs font-medium bg-canvas-bg text-ink-primary border border-surface-border">Todos (6)</button>
+            <button type="button" data-cat="telas" class="stock-tab whitespace-nowrap px-3 py-1 rounded text-xs font-medium text-ink-secondary hover:text-ink-primary">Telas &amp; Vidros OCA</button>
+            <button type="button" data-cat="placas" class="stock-tab whitespace-nowrap px-3 py-1 rounded text-xs font-medium text-ink-secondary hover:text-ink-primary">Baterias &amp; Placas</button>
+            <button type="button" data-cat="acessorios" class="stock-tab whitespace-nowrap px-3 py-1 rounded text-xs font-medium text-ink-secondary hover:text-ink-primary">Acessórios PDV</button>
+            <button type="button" data-cat="critico" class="stock-tab whitespace-nowrap px-3 py-1 rounded text-xs font-medium text-status-red-text hover:bg-status-red-bg">Crítico / Baixo (3)</button>
+          </div>
+
+          <div class="border border-surface-border rounded-lg overflow-x-auto bg-canvas-bg">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-surface-border">
+                <tr>
+                  <th scope="col" class="px-4 py-3 text-xs font-semibold text-ink-secondary">Código</th>
+                  <th scope="col" class="px-4 py-3 text-xs font-semibold text-ink-secondary">Peça / Produto</th>
+                  <th scope="col" class="px-4 py-3 text-xs font-semibold text-ink-secondary">Local</th>
+                  <th scope="col" class="px-4 py-3 text-xs font-semibold text-ink-secondary text-center">Qtd.</th>
+                  <th scope="col" class="px-4 py-3 text-xs font-semibold text-ink-secondary text-right">Venda</th>
+                  <th scope="col" class="px-4 py-3 text-xs font-semibold text-ink-secondary">Status</th>
+                  <th scope="col" class="px-4 py-3 text-xs font-semibold text-ink-secondary text-right">Ajuste</th>
+                </tr>
+              </thead>
+              <tbody id="stock-body" class="divide-y divide-surface-border text-sm">
+                <tr data-cat="telas" data-critical="true" class="hover:bg-surface-subtle transition-colors">
+                  <td class="px-4 py-3.5 font-mono text-xs text-ink-secondary whitespace-nowrap">PEC-104</td>
+                  <td class="px-4 py-3.5"><p class="font-medium text-ink-primary">Tela OLED iPhone 13 (Original)</p><p class="text-xs text-ink-secondary">Telas &amp; Vidros OCA</p></td>
+                  <td class="px-4 py-3.5 text-xs text-ink-secondary whitespace-nowrap">Gaveta A2</td>
+                  <td class="stock-qty px-4 py-3.5 text-center font-mono text-sm font-semibold text-status-red-text tabular-nums">1</td>
+                  <td class="px-4 py-3.5 text-right font-mono text-xs text-ink-primary tabular-nums">R$ 780,00</td>
+                  <td class="px-4 py-3.5 whitespace-nowrap"><span class="stock-badge inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-status-red-bg text-status-red-text">Crítico</span></td>
+                  <td class="px-4 py-3.5 text-right whitespace-nowrap"><button type="button" class="stock-repor-btn px-2.5 py-1 rounded border border-surface-border text-xs font-medium text-ink-primary hover:bg-brand-gold-tint hover:border-brand-gold transition-colors">Repor</button></td>
+                </tr>
+                <tr data-cat="placas" data-critical="true" class="hover:bg-surface-subtle transition-colors">
+                  <td class="px-4 py-3.5 font-mono text-xs text-ink-secondary whitespace-nowrap">PEC-219</td>
+                  <td class="px-4 py-3.5"><p class="font-medium text-ink-primary">Bateria Samsung Galaxy A54 (Orig.)</p><p class="text-xs text-ink-secondary">Baterias &amp; Placas</p></td>
+                  <td class="px-4 py-3.5 text-xs text-ink-secondary whitespace-nowrap">Gaveta B1</td>
+                  <td class="stock-qty px-4 py-3.5 text-center font-mono text-sm font-semibold text-status-amber-text tabular-nums">2</td>
+                  <td class="px-4 py-3.5 text-right font-mono text-xs text-ink-primary tabular-nums">R$ 240,00</td>
+                  <td class="px-4 py-3.5 whitespace-nowrap"><span class="stock-badge inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-status-amber-bg text-status-amber-text">Baixo</span></td>
+                  <td class="px-4 py-3.5 text-right whitespace-nowrap"><button type="button" class="stock-repor-btn px-2.5 py-1 rounded border border-surface-border text-xs font-medium text-ink-primary hover:bg-brand-gold-tint hover:border-brand-gold transition-colors">Repor</button></td>
+                </tr>
+                <tr data-cat="telas" data-critical="true" class="hover:bg-surface-subtle transition-colors">
+                  <td class="px-4 py-3.5 font-mono text-xs text-ink-secondary whitespace-nowrap">PEC-118</td>
+                  <td class="px-4 py-3.5"><p class="font-medium text-ink-primary">Vidro Frontal OCA iPhone 14 Pro</p><p class="text-xs text-ink-secondary">Telas &amp; Vidros OCA</p></td>
+                  <td class="px-4 py-3.5 text-xs text-ink-secondary whitespace-nowrap">Gaveta A4</td>
+                  <td class="stock-qty px-4 py-3.5 text-center font-mono text-sm font-semibold text-status-red-text tabular-nums">1</td>
+                  <td class="px-4 py-3.5 text-right font-mono text-xs text-ink-primary tabular-nums">R$ 580,00</td>
+                  <td class="px-4 py-3.5 whitespace-nowrap"><span class="stock-badge inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-status-red-bg text-status-red-text">Crítico</span></td>
+                  <td class="px-4 py-3.5 text-right whitespace-nowrap"><button type="button" class="stock-repor-btn px-2.5 py-1 rounded border border-surface-border text-xs font-medium text-ink-primary hover:bg-brand-gold-tint hover:border-brand-gold transition-colors">Repor</button></td>
+                </tr>
+                <tr data-cat="placas" data-critical="false" class="hover:bg-surface-subtle transition-colors">
+                  <td class="px-4 py-3.5 font-mono text-xs text-ink-secondary whitespace-nowrap">PEC-305</td>
+                  <td class="px-4 py-3.5"><p class="font-medium text-ink-primary">CI de Carga Tristar/Hydra iPhone 12</p><p class="text-xs text-ink-secondary">Baterias &amp; Placas</p></td>
+                  <td class="px-4 py-3.5 text-xs text-ink-secondary whitespace-nowrap">Bancada L1</td>
+                  <td class="stock-qty px-4 py-3.5 text-center font-mono text-sm font-semibold text-ink-primary tabular-nums">6</td>
+                  <td class="px-4 py-3.5 text-right font-mono text-xs text-ink-primary tabular-nums">R$ 540,00</td>
+                  <td class="px-4 py-3.5 whitespace-nowrap"><span class="stock-badge inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-status-green-bg text-status-green-text">Normal</span></td>
+                  <td class="px-4 py-3.5 text-right whitespace-nowrap"><button type="button" class="stock-repor-btn px-2.5 py-1 rounded border border-surface-border text-xs font-medium text-ink-secondary hover:text-ink-primary transition-colors">Repor</button></td>
+                </tr>
+                <tr data-cat="acessorios" data-critical="false" class="hover:bg-surface-subtle transition-colors">
+                  <td class="px-4 py-3.5 font-mono text-xs text-ink-secondary whitespace-nowrap">SKU-0142</td>
+                  <td class="px-4 py-3.5"><p class="font-medium text-ink-primary">Película 3D Vidro Temperado</p><p class="text-xs text-ink-secondary">Acessórios PDV</p></td>
+                  <td class="px-4 py-3.5 text-xs text-ink-secondary whitespace-nowrap">Vitrine Balcão</td>
+                  <td class="stock-qty px-4 py-3.5 text-center font-mono text-sm font-semibold text-ink-primary tabular-nums">18</td>
+                  <td class="px-4 py-3.5 text-right font-mono text-xs text-ink-primary tabular-nums">R$ 45,00</td>
+                  <td class="px-4 py-3.5 whitespace-nowrap"><span class="stock-badge inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-status-green-bg text-status-green-text">Normal</span></td>
+                  <td class="px-4 py-3.5 text-right whitespace-nowrap"><button type="button" class="stock-repor-btn px-2.5 py-1 rounded border border-surface-border text-xs font-medium text-ink-secondary hover:text-ink-primary transition-colors">Repor</button></td>
+                </tr>
+                <tr data-cat="acessorios" data-critical="false" class="hover:bg-surface-subtle transition-colors">
+                  <td class="px-4 py-3.5 font-mono text-xs text-ink-secondary whitespace-nowrap">SKU-0089</td>
+                  <td class="px-4 py-3.5"><p class="font-medium text-ink-primary">Cabo USB-C Turbo 20W Original</p><p class="text-xs text-ink-secondary">Acessórios PDV</p></td>
+                  <td class="px-4 py-3.5 text-xs text-ink-secondary whitespace-nowrap">Expositor 2</td>
+                  <td class="stock-qty px-4 py-3.5 text-center font-mono text-sm font-semibold text-ink-primary tabular-nums">12</td>
+                  <td class="px-4 py-3.5 text-right font-mono text-xs text-ink-primary tabular-nums">R$ 79,90</td>
+                  <td class="px-4 py-3.5 whitespace-nowrap"><span class="stock-badge inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-status-green-bg text-status-green-text">Normal</span></td>
+                  <td class="px-4 py-3.5 text-right whitespace-nowrap"><button type="button" class="stock-repor-btn px-2.5 py-1 rounded border border-surface-border text-xs font-medium text-ink-secondary hover:text-ink-primary transition-colors">Repor</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5: PDV / FRENTE DE CAIXA ==================== -->
+        <section data-panel="pdv" hidden class="app-view flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h1 class="font-headline text-2xl font-bold text-ink-primary tracking-tight">Frente de Caixa · PDV</h1>
+              <p class="text-sm text-ink-secondary">Caixa #01 · Operador Pedro · Baixa automática de O.S. e acessórios</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-status-green-bg text-status-green-text text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-status-green-text"></span>
+              <span>Caixa Aberto · Gaveta R$ 950,00</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-7 flex flex-col gap-4">
+              <div class="inline-flex flex-nowrap items-center gap-1 p-1 rounded-md bg-surface-subtle border border-surface-border self-start" role="tablist">
+                <button type="button" data-cat="all" class="pdv-cat-tab whitespace-nowrap px-3 py-1 rounded text-xs font-medium bg-canvas-bg text-ink-primary border border-surface-border">Todos</button>
+                <button type="button" data-cat="os" class="pdv-cat-tab whitespace-nowrap px-3 py-1 rounded text-xs font-medium text-ink-secondary hover:text-ink-primary">O.S. Prontas</button>
+                <button type="button" data-cat="acessorios" class="pdv-cat-tab whitespace-nowrap px-3 py-1 rounded text-xs font-medium text-ink-secondary hover:text-ink-primary">Acessórios</button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="button" data-cat="os" data-name="OS-4125 · Samsung S23 (Tela OLED)" data-price="890.00" class="catalog-item text-left border border-surface-border rounded-lg p-4 bg-canvas-bg hover:border-brand-gold hover:bg-brand-gold-tint transition-colors flex flex-col justify-between gap-2">
+                  <div class="flex items-center justify-between gap-2"><span class="font-mono text-xs font-medium text-ink-secondary">OS-4125</span><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-status-green-bg text-status-green-text">Pronta</span></div>
+                  <p class="text-sm font-medium text-ink-primary">Samsung Galaxy S23 — Tela OLED</p>
+                  <div class="flex items-center justify-between pt-1"><span class="text-xs text-ink-secondary">Camila Ferreira</span><span class="font-mono text-sm font-semibold text-ink-primary tabular-nums">R$ 890,00</span></div>
+                </button>
+
+                <button type="button" data-cat="os" data-name="OS-4118 · iPhone 11 (Bateria)" data-price="320.00" class="catalog-item text-left border border-surface-border rounded-lg p-4 bg-canvas-bg hover:border-brand-gold hover:bg-brand-gold-tint transition-colors flex flex-col justify-between gap-2">
+                  <div class="flex items-center justify-between gap-2"><span class="font-mono text-xs font-medium text-ink-secondary">OS-4118</span><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-status-green-bg text-status-green-text">Pronta</span></div>
+                  <p class="text-sm font-medium text-ink-primary">iPhone 11 — Troca de bateria</p>
+                  <div class="flex items-center justify-between pt-1"><span class="text-xs text-ink-secondary">Marcos Paulo</span><span class="font-mono text-sm font-semibold text-ink-primary tabular-nums">R$ 320,00</span></div>
+                </button>
+
+                <button type="button" data-cat="acessorios" data-name="Película 3D Vidro Temperado" data-price="45.00" class="catalog-item text-left border border-surface-border rounded-lg p-4 bg-canvas-bg hover:border-brand-gold hover:bg-brand-gold-tint transition-colors flex flex-col justify-between gap-2">
+                  <div class="flex items-center justify-between gap-2"><span class="font-mono text-xs text-ink-secondary">SKU-0142</span><span class="text-xs text-ink-secondary tabular-nums">18 un.</span></div>
+                  <p class="text-sm font-medium text-ink-primary">Película 3D Vidro Temperado</p>
+                  <div class="flex items-center justify-between pt-1"><span class="text-xs text-ink-secondary">Acessórios</span><span class="font-mono text-sm font-semibold text-ink-primary tabular-nums">R$ 45,00</span></div>
+                </button>
+
+                <button type="button" data-cat="acessorios" data-name="Cabo USB-C Turbo 20W Original" data-price="79.90" class="catalog-item text-left border border-surface-border rounded-lg p-4 bg-canvas-bg hover:border-brand-gold hover:bg-brand-gold-tint transition-colors flex flex-col justify-between gap-2">
+                  <div class="flex items-center justify-between gap-2"><span class="font-mono text-xs text-ink-secondary">SKU-0089</span><span class="text-xs text-ink-secondary tabular-nums">12 un.</span></div>
+                  <p class="text-sm font-medium text-ink-primary">Cabo USB-C Turbo 20W Original</p>
+                  <div class="flex items-center justify-between pt-1"><span class="text-xs text-ink-secondary">Carregadores</span><span class="font-mono text-sm font-semibold text-ink-primary tabular-nums">R$ 79,90</span></div>
+                </button>
+
+                <button type="button" data-cat="acessorios" data-name="Fonte Carregador 20W Tipo-C" data-price="110.00" class="catalog-item text-left border border-surface-border rounded-lg p-4 bg-canvas-bg hover:border-brand-gold hover:bg-brand-gold-tint transition-colors flex flex-col justify-between gap-2">
+                  <div class="flex items-center justify-between gap-2"><span class="font-mono text-xs text-ink-secondary">SKU-0094</span><span class="text-xs text-ink-secondary tabular-nums">9 un.</span></div>
+                  <p class="text-sm font-medium text-ink-primary">Fonte Carregador Rápido 20W</p>
+                  <div class="flex items-center justify-between pt-1"><span class="text-xs text-ink-secondary">Carregadores</span><span class="font-mono text-sm font-semibold text-ink-primary tabular-nums">R$ 110,00</span></div>
+                </button>
+
+                <button type="button" data-cat="acessorios" data-name="Capa Silicone MagSafe iPhone 13 Pro" data-price="85.00" class="catalog-item text-left border border-surface-border rounded-lg p-4 bg-canvas-bg hover:border-brand-gold hover:bg-brand-gold-tint transition-colors flex flex-col justify-between gap-2">
+                  <div class="flex items-center justify-between gap-2"><span class="font-mono text-xs text-ink-secondary">SKU-0211</span><span class="text-xs text-ink-secondary tabular-nums">7 un.</span></div>
+                  <p class="text-sm font-medium text-ink-primary">Capa Silicone MagSafe iPhone 13 Pro</p>
+                  <div class="flex items-center justify-between pt-1"><span class="text-xs text-ink-secondary">Capas</span><span class="font-mono text-sm font-semibold text-ink-primary tabular-nums">R$ 85,00</span></div>
+                </button>
+              </div>
+            </div>
+
+            <aside class="lg:col-span-5 border border-surface-border rounded-lg p-5 bg-canvas-bg flex flex-col gap-5">
+              <div class="flex items-center justify-between gap-3 pb-4 border-b border-surface-border">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span id="pdv-client-ini" class="w-9 h-9 rounded-full bg-surface-subtle border border-surface-border text-ink-primary text-xs font-semibold inline-flex items-center justify-center shrink-0">CF</span>
+                  <div class="min-w-0">
+                    <p id="pdv-client-name" class="text-sm font-semibold text-ink-primary truncate">Camila Ferreira</p>
+                    <p id="pdv-client-phone" class="text-xs text-ink-secondary truncate">(21) 98741-2204 · Cupom não fiscal</p>
+                  </div>
+                </div>
+                <button type="button" id="pdv-btn-swap-client" class="text-xs font-medium text-status-blue-text hover:underline shrink-0">Trocar</button>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-secondary">Itens do cupom</h2>
+                  <span id="cart-count" class="font-mono text-xs text-ink-secondary tabular-nums">3 itens</span>
+                </div>
+                <ul id="cart-list" class="divide-y divide-surface-border text-sm">
+                  <li data-price="890.00" class="py-2.5 flex items-center justify-between gap-2">
+                    <div class="min-w-0"><p class="font-medium text-ink-primary truncate">OS-4125 · Samsung S23 (Tela OLED)</p><p class="text-xs text-ink-secondary font-mono tabular-nums">1x R$ 890,00</p></div>
+                    <div class="flex items-center gap-2 shrink-0"><span class="font-mono text-sm font-semibold text-ink-primary tabular-nums">R$ 890,00</span><button type="button" aria-label="Remover item" class="remove-item text-ink-secondary hover:text-status-red-text p-1"><span class="material-symbols-outlined text-base">close</span></button></div>
+                  </li>
+                  <li data-price="45.00" class="py-2.5 flex items-center justify-between gap-2">
+                    <div class="min-w-0"><p class="font-medium text-ink-primary truncate">Película 3D Vidro Temperado</p><p class="text-xs text-ink-secondary font-mono tabular-nums">1x R$ 45,00</p></div>
+                    <div class="flex items-center gap-2 shrink-0"><span class="font-mono text-sm font-semibold text-ink-primary tabular-nums">R$ 45,00</span><button type="button" aria-label="Remover item" class="remove-item text-ink-secondary hover:text-status-red-text p-1"><span class="material-symbols-outlined text-base">close</span></button></div>
+                  </li>
+                  <li data-price="79.90" class="py-2.5 flex items-center justify-between gap-2">
+                    <div class="min-w-0"><p class="font-medium text-ink-primary truncate">Cabo USB-C Turbo 20W Original</p><p class="text-xs text-ink-secondary font-mono tabular-nums">1x R$ 79,90</p></div>
+                    <div class="flex items-center gap-2 shrink-0"><span class="font-mono text-sm font-semibold text-ink-primary tabular-nums">R$ 79,90</span><button type="button" aria-label="Remover item" class="remove-item text-ink-secondary hover:text-status-red-text p-1"><span class="material-symbols-outlined text-base">close</span></button></div>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="bg-surface-subtle border border-surface-border rounded-lg p-4 flex flex-col gap-2">
+                <div class="flex items-center justify-between text-xs text-ink-secondary"><span>Subtotal</span><span id="subtotal-val" class="font-mono tabular-nums">R$ 1.014,90</span></div>
+                <div class="flex items-center justify-between text-xs text-status-green-text"><span>Desconto balcão (Pix)</span><span id="discount-val" class="font-mono tabular-nums">- R$ 14,90</span></div>
+                <div class="pt-2 border-t border-surface-border flex items-baseline justify-between"><span class="text-sm font-semibold text-ink-primary">Total a pagar</span><span id="total-val" class="font-headline text-2xl font-bold text-ink-primary tabular-nums">R$ 1.000,00</span></div>
+              </div>
+
+              <div class="flex flex-col gap-2.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-ink-secondary">Forma de pagamento</span>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="radiogroup" aria-label="Forma de pagamento">
+                  <button type="button" data-pay="Pix instantâneo · Chave CNPJ MapCell" class="pay-btn px-2.5 py-2 rounded-md border border-brand-gold bg-brand-gold-tint text-ink-primary text-xs font-semibold text-center">Pix (F5)</button>
+                  <button type="button" data-pay="Cartão de Crédito · Até 6x sem juros" class="pay-btn px-2.5 py-2 rounded-md border border-surface-border bg-canvas-bg text-ink-secondary hover:text-ink-primary text-xs font-medium text-center">Crédito (F6)</button>
+                  <button type="button" data-pay="Cartão de Débito · Maquininha balcão" class="pay-btn px-2.5 py-2 rounded-md border border-surface-border bg-canvas-bg text-ink-secondary hover:text-ink-primary text-xs font-medium text-center">Débito (F7)</button>
+                  <button type="button" data-pay="Dinheiro em espécie · Calcular troco" class="pay-btn px-2.5 py-2 rounded-md border border-surface-border bg-canvas-bg text-ink-secondary hover:text-ink-primary text-xs font-medium text-center">Dinheiro (F8)</button>
+                </div>
+                <p id="pay-hint" class="text-xs text-ink-secondary">Pix instantâneo · Chave CNPJ MapCell</p>
+              </div>
+
+              <div class="flex flex-col gap-2.5 pt-1">
+                <button type="button" id="pdv-btn-finish" class="w-full py-3 px-4 rounded-md bg-brand-gold hover:bg-brand-gold-hover text-brand-on-gold text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">print</span>
+                  <span>Finalizar venda e imprimir (F12)</span>
+                </button>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="pdv-btn-quote" class="py-2 px-3 rounded-md border border-surface-border bg-canvas-bg text-ink-secondary hover:text-ink-primary hover:bg-surface-subtle text-xs font-medium transition-colors">Salvar orçamento</button>
+                  <button type="button" id="pdv-btn-cancel" class="py-2 px-3 rounded-md border border-surface-border bg-canvas-bg text-status-red-text hover:bg-status-red-bg text-xs font-medium transition-colors">Cancelar (Esc)</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 6: FINANCEIRO ==================== -->
+        <section data-panel="financeiro" hidden class="app-view flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h1 class="font-headline text-2xl font-bold text-ink-primary tracking-tight">Financeiro e Fluxo de Caixa</h1>
+              <p class="text-sm text-ink-secondary">Entradas do PDV, despesas da loja, contas a pagar e conferência de turno</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" class="open-fechar-caixa inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-surface-border bg-canvas-bg hover:bg-surface-subtle text-ink-primary text-sm font-medium transition-colors">
+                <span class="material-symbols-outlined text-lg text-ink-secondary" aria-hidden="true">point_of_sale</span>
+                <span>Fechar caixa</span>
+              </button>
+              <button type="button" id="btn-novo-lancamento" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-brand-gold hover:bg-brand-gold-hover text-brand-on-gold text-sm font-semibold transition-colors">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">add</span>
+                <span>Novo lançamento</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-8 flex flex-col gap-4">
+              <div class="inline-flex flex-nowrap items-center gap-1 p-1 rounded-md bg-surface-subtle border border-surface-border self-start" role="tablist">
+                <button type="button" data-type="all" class="fin-tab whitespace-nowrap px-3 py-1 rounded text-xs font-medium bg-canvas-bg text-ink-primary border border-surface-border">Todas</button>
+                <button type="button" data-type="entrada" class="fin-tab whitespace-nowrap px-3 py-1 rounded text-xs font-medium text-ink-secondary hover:text-ink-primary">Entradas</button>
+                <button type="button" data-type="saida" class="fin-tab whitespace-nowrap px-3 py-1 rounded text-xs font-medium text-ink-secondary hover:text-ink-primary">Saídas</button>
+              </div>
+
+              <div class="border border-surface-border rounded-lg overflow-x-auto bg-canvas-bg">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-surface-subtle border-b border-surface-border">
+                    <tr>
+                      <th scope="col" class="px-4 py-3 text-xs font-semibold text-ink-secondary">Data</th>
+                      <th scope="col" class="px-4 py-3 text-xs font-semibold text-ink-secondary">Descrição</th>
+                      <th scope="col" class="px-4 py-3 text-xs font-semibold text-ink-secondary">Forma</th>
+                      <th scope="col" class="px-4 py-3 text-xs font-semibold text-ink-secondary">Status</th>
+                      <th scope="col" class="px-4 py-3 text-xs font-semibold text-ink-secondary text-right">Valor</th>
+                    </tr>
+                  </thead>
+                  <tbody id="fin-rows" class="divide-y divide-surface-border text-sm">
+                    <tr data-type="entrada" class="hover:bg-surface-subtle transition-colors">
+                      <td class="px-4 py-3.5 font-mono text-xs text-ink-secondary whitespace-nowrap tabular-nums">11/12 14:20</td>
+                      <td class="px-4 py-3.5"><p class="font-medium text-ink-primary">Recebimento OS-4125 + PDV (Camila Ferreira)</p><p class="text-xs text-ink-secondary">Caixa #01 · Pedro</p></td>
+                      <td class="px-4 py-3.5 text-xs text-ink-secondary whitespace-nowrap">Pix</td>
+                      <td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-status-green-bg text-status-green-text">Recebido</span></td>
+                      <td class="px-4 py-3.5 text-right font-mono text-xs font-semibold text-status-green-text whitespace-nowrap tabular-nums">+ R$ 1.000,00</td>
+                    </tr>
+                    <tr data-type="saida" class="hover:bg-surface-subtle transition-colors">
+                      <td class="px-4 py-3.5 font-mono text-xs text-ink-secondary whitespace-nowrap tabular-nums">11/12 11:45</td>
+                      <td class="px-4 py-3.5"><p class="font-medium text-ink-primary">Distribuidora RJ Peças (Telas OLED)</p><p class="text-xs text-ink-secondary">NF-e 004.812 · Reposição estoque</p></td>
+                      <td class="px-4 py-3.5 text-xs text-ink-secondary whitespace-nowrap">Boleto</td>
+                      <td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-subtle border border-surface-border text-ink-secondary">Pago</span></td>
+                      <td class="px-4 py-3.5 text-right font-mono text-xs font-semibold text-status-red-text whitespace-nowrap tabular-nums">- R$ 2.150,00</td>
+                    </tr>
+                    <tr data-type="entrada" class="hover:bg-surface-subtle transition-colors">
+                      <td class="px-4 py-3.5 font-mono text-xs text-ink-secondary whitespace-nowrap tabular-nums">11/12 10:15</td>
+                      <td class="px-4 py-3.5"><p class="font-medium text-ink-primary">Venda Acessórios Balcão (PDV-1042)</p><p class="text-xs text-ink-secondary">Capas e carregadores</p></td>
+                      <td class="px-4 py-3.5 text-xs text-ink-secondary whitespace-nowrap">Crédito</td>
+                      <td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-status-green-bg text-status-green-text">Recebido</span></td>
+                      <td class="px-4 py-3.5 text-right font-mono text-xs font-semibold text-status-green-text whitespace-nowrap tabular-nums">+ R$ 295,00</td>
+                    </tr>
+                    <tr data-type="saida" class="hover:bg-surface-subtle transition-colors">
+                      <td class="px-4 py-3.5 font-mono text-xs text-status-amber-text whitespace-nowrap tabular-nums">Venc. 12/12</td>
+                      <td class="px-4 py-3.5"><p class="font-medium text-ink-primary">Aluguel Loja H — Boulevard 28 de Setembro</p><p class="text-xs text-ink-secondary">Despesa fixa mensal</p></td>
+                      <td class="px-4 py-3.5 text-xs text-ink-secondary whitespace-nowrap">Boleto</td>
+                      <td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-status-amber-bg text-status-amber-text">A vencer</span></td>
+                      <td class="px-4 py-3.5 text-right font-mono text-xs font-semibold text-status-red-text whitespace-nowrap tabular-nums">- R$ 2.950,00</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <aside class="lg:col-span-4 flex flex-col gap-5">
+              <div class="border border-surface-border rounded-lg p-5 bg-canvas-bg flex flex-col gap-4">
+                <div><h2 class="font-headline text-base font-semibold text-ink-primary">Entradas por forma (Mês)</h2><p class="text-xs text-ink-secondary">Distribuição das vendas e O.S.</p></div>
+                <div class="flex flex-col divide-y divide-surface-border text-sm">
+                  <div class="py-2.5 flex items-center justify-between"><span class="text-ink-primary">Pix (45%)</span><span class="font-mono font-medium text-ink-primary tabular-nums">R$ 19.420,00</span></div>
+                  <div class="py-2.5 flex items-center justify-between"><span class="text-ink-primary">Cartão Crédito (35%)</span><span class="font-mono font-medium text-ink-primary tabular-nums">R$ 14.810,00</span></div>
+                  <div class="py-2.5 flex items-center justify-between"><span class="text-ink-primary">Cartão Débito (12%)</span><span class="font-mono font-medium text-ink-primary tabular-nums">R$ 5.190,00</span></div>
+                  <div class="py-2.5 flex items-center justify-between"><span class="text-ink-primary">Dinheiro (8%)</span><span class="font-mono font-medium text-ink-primary tabular-nums">R$ 3.260,00</span></div>
+                </div>
+              </div>
+              <div class="border border-surface-border rounded-lg p-5 bg-canvas-bg flex flex-col gap-4">
+                <div class="flex items-start justify-between gap-2"><div><h2 class="font-headline text-base font-semibold text-ink-primary">Caixa #01 · Pedro</h2><p class="text-xs text-ink-secondary">Aberto hoje às 09:00</p></div><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-status-green-bg text-status-green-text text-xs font-medium shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-status-green-text"></span><span>Aberto</span></span></div>
+                <button type="button" class="open-fechar-caixa w-full py-2 px-3 rounded-md border border-surface-border text-xs font-medium text-ink-primary hover:bg-surface-subtle transition-colors">Conferir e fechar turno</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 7: RELATÓRIOS ==================== -->
+        <section data-panel="relatorios" hidden class="app-view flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h1 class="font-headline text-2xl font-bold text-ink-primary tracking-tight">Relatórios e Desempenho</h1>
+              <p class="text-sm text-ink-secondary">Faturamento, margem por serviço, produtividade dos técnicos e giro de estoque</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="inline-flex items-center gap-1 p-1 rounded-md bg-surface-subtle border border-surface-border" role="tablist">
+                <button type="button" data-rev="R$ 4.820,00" data-os="18 O.S." data-margin="58,4%" data-ticket="R$ 267,70" class="period-tab px-3 py-1 rounded text-xs font-medium text-ink-secondary hover:text-ink-primary">Hoje</button>
+                <button type="button" data-rev="R$ 42.680,00" data-os="84 O.S." data-margin="62,4%" data-ticket="R$ 508,10" class="period-tab px-3 py-1 rounded text-xs font-medium bg-canvas-bg text-ink-primary border border-surface-border">Este mês</button>
+                <button type="button" data-rev="R$ 124.910,00" data-os="248 O.S." data-margin="61,8%" data-ticket="R$ 503,60" class="period-tab px-3 py-1 rounded text-xs font-medium text-ink-secondary hover:text-ink-primary">90 dias</button>
+              </div>
+              <button type="button" id="btn-export-report" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-surface-border bg-canvas-bg text-ink-primary text-xs font-medium hover:bg-surface-subtle transition-colors">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">download</span>
+                <span>Exportar CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <article class="border border-surface-border rounded-lg p-5 bg-canvas-bg flex flex-col gap-1.5"><span class="text-xs font-medium text-ink-secondary">Receita bruta</span><p id="rep-rev" class="font-headline text-2xl font-bold text-ink-primary tabular-nums">R$ 42.680,00</p><p class="text-xs text-status-green-text font-medium">Serviços + PDV balcão</p></article>
+            <article class="border border-surface-border rounded-lg p-5 bg-canvas-bg flex flex-col gap-1.5"><span class="text-xs font-medium text-ink-secondary">Margem líquida média</span><p id="rep-margin" class="font-headline text-2xl font-bold text-ink-primary tabular-nums">62,4%</p><p class="text-xs text-ink-secondary">Após custo de peças</p></article>
+            <article class="border border-surface-border rounded-lg p-5 bg-canvas-bg flex flex-col gap-1.5"><span class="text-xs font-medium text-ink-secondary">O.S. concluídas</span><p id="rep-os" class="font-headline text-2xl font-bold text-ink-primary tabular-nums">84 O.S.</p><p class="text-xs text-ink-secondary">Tempo médio: 1h 45min</p></article>
+            <article class="border border-surface-border rounded-lg p-5 bg-canvas-bg flex flex-col gap-1.5"><span class="text-xs font-medium text-ink-secondary">Ticket médio por O.S.</span><p id="rep-ticket" class="font-headline text-2xl font-bold text-ink-primary tabular-nums">R$ 508,10</p><p class="text-xs text-ink-secondary">Garantia acionada: 1,1%</p></article>
+          </div>
+
+          <div class="border border-surface-border rounded-lg bg-canvas-bg overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-surface-border">
+                <tr>
+                  <th scope="col" class="px-5 py-3 text-xs font-semibold text-ink-secondary">Serviço / Categoria</th>
+                  <th scope="col" class="px-4 py-3 text-xs font-semibold text-ink-secondary text-center">Qtd.</th>
+                  <th scope="col" class="px-4 py-3 text-xs font-semibold text-ink-secondary text-right">Receita</th>
+                  <th scope="col" class="px-5 py-3 text-xs font-semibold text-ink-secondary text-right">Margem</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-surface-border text-sm">
+                <tr class="hover:bg-surface-subtle"><td class="px-5 py-3.5"><p class="font-medium text-ink-primary">Troca de vidro OCA (iPhone 12–15)</p></td><td class="px-4 py-3.5 text-center font-mono text-xs text-ink-secondary">28 O.S.</td><td class="px-4 py-3.5 text-right font-mono text-xs font-semibold text-ink-primary">R$ 17.640,00</td><td class="px-5 py-3.5 text-right"><span class="px-2 py-0.5 rounded-full text-xs font-mono font-medium bg-status-green-bg text-status-green-text">78%</span></td></tr>
+                <tr class="hover:bg-surface-subtle"><td class="px-5 py-3.5"><p class="font-medium text-ink-primary">Troca de tela OLED completa</p></td><td class="px-4 py-3.5 text-center font-mono text-xs text-ink-secondary">19 O.S.</td><td class="px-4 py-3.5 text-right font-mono text-xs font-semibold text-ink-primary">R$ 15.200,00</td><td class="px-5 py-3.5 text-right"><span class="px-2 py-0.5 rounded-full text-xs font-mono font-medium bg-status-blue-bg text-status-blue-text">46%</span></td></tr>
+                <tr class="hover:bg-surface-subtle"><td class="px-5 py-3.5"><p class="font-medium text-ink-primary">Reparo avançado em placa lógica</p></td><td class="px-4 py-3.5 text-center font-mono text-xs text-ink-secondary">11 O.S.</td><td class="px-4 py-3.5 text-right font-mono text-xs font-semibold text-ink-primary">R$ 6.380,00</td><td class="px-5 py-3.5 text-right"><span class="px-2 py-0.5 rounded-full text-xs font-mono font-medium bg-status-green-bg text-status-green-text">84%</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 8: CONFIGURAÇÕES ==================== -->
+        <section data-panel="config" hidden class="app-view flex flex-col gap-2 max-w-4xl">
+          <div class="pb-4 border-b border-surface-border">
+            <h1 class="font-headline text-2xl font-bold text-ink-primary tracking-tight">Configurações do Sistema</h1>
+            <p class="text-sm text-ink-secondary">Backup local, dados da loja, impressora térmica, equipe e limpeza inicial</p>
+          </div>
+
+          <div class="py-5 border-b border-surface-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1 max-w-lg">
+              <div class="flex items-center gap-2"><span class="material-symbols-outlined text-lg text-ink-primary" aria-hidden="true">storefront</span><h2 class="font-headline text-base font-semibold text-ink-primary">Unidade e atendimento</h2></div>
+              <p class="text-sm text-ink-secondary">Mapcell Vila Isabel RJ · Boulevard 28 de Setembro, Nº 373 - Loja H · (21) 97486-8181</p>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-status-green-bg text-status-green-text text-xs font-medium self-start sm:self-center">Ativo</span>
+          </div>
+
+          <div class="py-5 border-b border-surface-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1 max-w-lg">
+              <div class="flex items-center gap-2"><span class="material-symbols-outlined text-lg text-ink-primary" aria-hidden="true">backup</span><h2 class="font-headline text-base font-semibold text-ink-primary">Backup do banco local</h2></div>
+              <p class="text-sm text-ink-secondary">Salve uma cópia de segurança com clientes, O.S., estoque e vendas em um arquivo único.</p>
+            </div>
+            <button type="button" data-toast="Backup gerado: MapCell_Backup_11-12-2026.db" class="cfg-btn inline-flex items-center gap-2 px-4 py-2 rounded-md bg-brand-gold hover:bg-brand-gold-hover text-brand-on-gold text-sm font-semibold transition-colors shrink-0 self-start sm:self-center">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">download</span><span>Fazer backup</span>
+            </button>
+          </div>
+
+          <div class="py-5 border-b border-surface-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1 max-w-lg">
+              <div class="flex items-center gap-2"><span class="material-symbols-outlined text-lg text-ink-primary" aria-hidden="true">print</span><h2 class="font-headline text-base font-semibold text-ink-primary">Impressora térmica e etiquetas</h2></div>
+              <p class="text-sm text-ink-secondary">Elgin i9 USB (80mm) · Impressão automática de cupom no PDV e via do cliente na O.S.</p>
+            </div>
+            <button type="button" data-toast="Página de teste enviada para Elgin i9 USB (80mm)." class="cfg-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-md border border-surface-border bg-canvas-bg text-ink-primary text-sm font-medium hover:bg-surface-subtle transition-colors shrink-0 self-start sm:self-center">Testar impressão</button>
+          </div>
+
+          <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1 max-w-lg">
+              <div class="flex items-center gap-2"><span class="material-symbols-outlined text-lg text-ink-primary" aria-hidden="true">delete_sweep</span><h2 class="font-headline text-base font-semibold text-ink-primary">Dados de demonstração</h2></div>
+              <p class="text-sm text-ink-secondary">Apague os registros iniciais para começar com os dados reais da loja.</p>
+            </div>
+            <button type="button" data-toast="Modo limpo preparado: dados de demonstração prontos para reinicializar." class="cfg-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-md border border-surface-border bg-canvas-bg text-ink-primary text-sm font-medium hover:bg-status-red-bg hover:text-status-red-text transition-colors shrink-0 self-start sm:self-center">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">delete</span><span>Começar do zero</span>
+            </button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MODAIS REAIS ==================== -->
+  <!-- Modal Nova O.S. -->
+  <div id="modal-nova-os" hidden class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <form id="form-nova-os" class="bg-canvas-bg border border-surface-border rounded-lg w-full max-w-lg p-6 flex flex-col gap-4 shadow-xl">
+      <div class="flex items-center justify-between border-b border-surface-border pb-3">
+        <h3 class="font-headline text-lg font-bold text-ink-primary">Abrir Nova Ordem de Serviço</h3>
+        <button type="button" class="close-modal text-ink-secondary hover:text-ink-primary"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label class="flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">Cliente</span><input id="new-os-client" required type="text" placeholder="Ex: Carlos Eduardo" class="px-3 py-2 rounded-md border border-surface-border text-sm"></label>
+        <label class="flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">WhatsApp</span><input id="new-os-phone" type="text" value="(21) 99812-3400" class="px-3 py-2 rounded-md border border-surface-border text-sm"></label>
+      </div>
+      <label class="flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">Aparelho e modelo</span><input id="new-os-device" required type="text" placeholder="Ex: iPhone 14 Pro (128GB)" class="px-3 py-2 rounded-md border border-surface-border text-sm"></label>
+      <label class="flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">Serviço / Defeito relatado</span><input id="new-os-service" required type="text" placeholder="Ex: Troca de tela OLED" class="px-3 py-2 rounded-md border border-surface-border text-sm"></label>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">Valor (R$)</span><input id="new-os-price" required type="number" step="0.01" value="450.00" class="px-3 py-2 rounded-md border border-surface-border text-sm font-mono"></label>
+        <label class="flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">Técnico</span><select id="new-os-tech" class="px-3 py-2 rounded-md border border-surface-border text-sm"><option>Téc. Lucas (Placas &amp; OCA)</option><option>Téc. André (Telas &amp; Bateria)</option><option>Balcão · Mariana</option></select></label>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-surface-border">
+        <button type="button" class="close-modal px-4 py-2 rounded-md border border-surface-border text-xs font-medium text-ink-secondary">Cancelar</button>
+        <button type="submit" class="px-4 py-2 rounded-md bg-brand-gold hover:bg-brand-gold-hover text-brand-on-gold text-xs font-semibold">Salvar O.S.</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Modal Fechar Caixa -->
+  <div id="modal-fechar-caixa" hidden class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-canvas-bg border border-surface-border rounded-lg w-full max-w-md p-6 flex flex-col gap-4 shadow-xl">
+      <div class="flex items-center justify-between border-b border-surface-border pb-3">
+        <h3 class="font-headline text-lg font-bold text-ink-primary">Conferência e Fechamento · Caixa #01</h3>
+        <button type="button" class="close-modal text-ink-secondary hover:text-ink-primary"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div class="flex flex-col divide-y divide-surface-border text-sm">
+        <div class="py-2 flex justify-between"><span class="text-ink-secondary">Fundo inicial</span><span class="font-mono">R$ 300,00</span></div>
+        <div class="py-2 flex justify-between"><span class="text-ink-secondary">Pix + Cartões</span><span class="font-mono">R$ 4.170,00</span></div>
+        <div class="py-2 flex justify-between"><span class="text-ink-secondary">Dinheiro em espécie</span><span class="font-mono">R$ 650,00</span></div>
+        <div class="py-2.5 flex justify-between font-bold text-ink-primary"><span>Total esperado em gaveta</span><span class="font-mono">R$ 950,00</span></div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" class="close-modal px-4 py-2 rounded-md border border-surface-border text-xs font-medium text-ink-secondary">Voltar</button>
+        <button type="button" id="confirm-fechar-caixa" class="px-4 py-2 rounded-md bg-brand-gold hover:bg-brand-gold-hover text-brand-on-gold text-xs font-semibold">Confirmar fechamento</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Novo Lançamento Financeiro -->
+  <div id="modal-novo-lancamento" hidden class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <form id="form-novo-lanc" class="bg-canvas-bg border border-surface-border rounded-lg w-full max-w-md p-6 flex flex-col gap-4 shadow-xl">
+      <div class="flex items-center justify-between border-b border-surface-border pb-3">
+        <h3 class="font-headline text-lg font-bold text-ink-primary">Novo Lançamento Financeiro</h3>
+        <button type="button" class="close-modal text-ink-secondary hover:text-ink-primary"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <label class="flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">Tipo</span><select id="lanc-type" class="px-3 py-2 rounded-md border border-surface-border text-sm"><option value="entrada">Entrada (+)</option><option value="saida">Saída / Despesa (-)</option></select></label>
+      <label class="flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">Descrição</span><input id="lanc-desc" required type="text" placeholder="Ex: Compra de insumos OCA" class="px-3 py-2 rounded-md border border-surface-border text-sm"></label>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">Forma</span><select id="lanc-pay" class="px-3 py-2 rounded-md border border-surface-border text-sm"><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Boleto</option></select></label>
+        <label class="flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">Valor (R$)</span><input id="lanc-val" required type="number" step="0.01" value="150.00" class="px-3 py-2 rounded-md border border-surface-border text-sm font-mono"></label>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" class="close-modal px-4 py-2 rounded-md border border-surface-border text-xs font-medium text-ink-secondary">Cancelar</button>
+        <button type="submit" class="px-4 py-2 rounded-md bg-brand-gold hover:bg-brand-gold-hover text-brand-on-gold text-xs font-semibold">Registrar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Modal Cupom PDV -->
+  <div id="modal-cupom-pdv" hidden class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-canvas-bg border border-surface-border rounded-lg w-full max-w-sm p-6 flex flex-col gap-4 shadow-xl">
+      <div class="text-center border-b border-surface-border pb-3">
+        <p class="font-headline font-bold text-base text-ink-primary">MapCell® Reparo de Celulares</p>
+        <p class="text-xs text-ink-secondary">Boulevard 28 de Setembro, 373 - Loja H</p>
+      </div>
+      <div class="text-xs flex flex-col gap-1.5">
+        <div class="flex justify-between"><span class="text-ink-secondary">Cliente:</span><span id="rec-client" class="font-medium text-ink-primary">Camila Ferreira</span></div>
+        <div class="flex justify-between"><span class="text-ink-secondary">Pagamento:</span><span id="rec-pay" class="font-medium text-ink-primary">Pix</span></div>
+        <div class="flex justify-between pt-2 border-t border-surface-border text-sm font-bold text-ink-primary"><span>Total pago:</span><span id="rec-total" class="font-mono">R$ 1.000,00</span></div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" class="close-modal px-3 py-2 rounded-md border border-surface-border text-xs font-medium text-ink-secondary">Voltar</button>
+        <button type="button" id="confirm-cupom-pdv" class="px-4 py-2 rounded-md bg-brand-gold hover:bg-brand-gold-hover text-brand-on-gold text-xs font-semibold">Imprimir e concluir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Nova Peça / Produto -->
+  <div id="modal-nova-peca" hidden class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <form id="form-nova-peca" class="bg-canvas-bg border border-surface-border rounded-lg w-full max-w-md p-6 flex flex-col gap-4 shadow-xl" onsubmit="return false;">
+      <div class="flex items-center justify-between border-b border-surface-border pb-3">
+        <h3 class="font-headline text-lg font-bold text-ink-primary">Cadastrar Peça ou Produto</h3>
+        <button type="button" class="close-modal text-ink-secondary hover:text-ink-primary"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+        <label class="col-span-1 flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">Código</span><input id="part-code" type="text" value="PEC-410" class="px-3 py-2 rounded-md border border-surface-border text-sm font-mono"></label>
+        <label class="col-span-2 flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">Nome da peça / produto</span><input id="part-name" type="text" placeholder="Ex: Tela iPhone 15 OLED" class="px-3 py-2 rounded-md border border-surface-border text-sm"></label>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">Categoria</span><select id="part-cat" class="px-3 py-2 rounded-md border border-surface-border text-sm"><option value="telas">Telas &amp; Vidros OCA</option><option value="placas">Baterias &amp; Placas</option><option value="acessorios">Acessórios PDV</option></select></label>
+        <label class="flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">Local / Gaveta</span><input id="part-loc" type="text" value="Gaveta A3" class="px-3 py-2 rounded-md border border-surface-border text-sm"></label>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">Qtd. inicial</span><input id="part-qty" type="number" min="0" value="5" class="px-3 py-2 rounded-md border border-surface-border text-sm font-mono"></label>
+        <label class="flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">Preço de venda (R$)</span><input id="part-price" type="number" step="0.01" value="650.00" class="px-3 py-2 rounded-md border border-surface-border text-sm font-mono"></label>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-surface-border">
+        <button type="button" class="close-modal px-4 py-2 rounded-md border border-surface-border text-xs font-medium text-ink-secondary">Cancelar</button>
+        <button type="button" id="btn-save-part" class="px-4 py-2 rounded-md bg-brand-gold hover:bg-brand-gold-hover text-brand-on-gold text-xs font-semibold">Cadastrar peça</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Modal Enviar WhatsApp -->
+  <div id="modal-whatsapp" hidden class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-canvas-bg border border-surface-border rounded-lg w-full max-w-md p-6 flex flex-col gap-4 shadow-xl">
+      <div class="flex items-center justify-between border-b border-surface-border pb-3">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-lg text-status-green-text" aria-hidden="true">chat</span>
+          <h3 class="font-headline text-lg font-bold text-ink-primary">Enviar mensagem no WhatsApp</h3>
+        </div>
+        <button type="button" class="close-modal text-ink-secondary hover:text-ink-primary"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div class="flex flex-col gap-1">
+        <span class="text-xs font-medium text-ink-secondary">Destinatário</span>
+        <input id="wpp-target" type="text" class="px-3 py-2 rounded-md border border-surface-border text-sm text-ink-primary bg-surface-subtle">
+      </div>
+      <div class="flex flex-col gap-1">
+        <span class="text-xs font-medium text-ink-secondary">Mensagem</span>
+        <textarea id="wpp-msg" rows="5" class="px-3 py-2 rounded-md border border-surface-border text-sm text-ink-primary focus:border-brand-gold focus:ring-1 focus:ring-brand-gold focus:outline-none"></textarea>
+      </div>
+      <div class="flex flex-wrap justify-end gap-2 pt-2 border-t border-surface-border">
+        <button type="button" class="close-modal px-3 py-2 rounded-md border border-surface-border text-xs font-medium text-ink-secondary">Fechar</button>
+        <button type="button" id="wpp-btn-copy" class="px-3 py-2 rounded-md border border-surface-border text-xs font-medium text-ink-primary hover:bg-surface-subtle">Copiar texto</button>
+        <a id="wpp-link-open" href="https://wa.me/5521974868181" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-md bg-brand-gold hover:bg-brand-gold-hover text-brand-on-gold text-xs font-semibold inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">send</span>
+          <span>Abrir WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Novo Cliente -->
+  <div id="modal-novo-cliente" hidden class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <form id="form-novo-cliente" class="bg-canvas-bg border border-surface-border rounded-lg w-full max-w-lg p-6 flex flex-col gap-4 shadow-xl" onsubmit="return false;">
+      <div class="flex items-center justify-between border-b border-surface-border pb-3">
+        <h3 class="font-headline text-lg font-bold text-ink-primary">Cadastrar Novo Cliente</h3>
+        <button type="button" class="close-modal text-ink-secondary hover:text-ink-primary"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label class="flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">Nome completo</span><input id="nc-name" type="text" placeholder="Ex: Fernanda Souza" class="px-3 py-2 rounded-md border border-surface-border text-sm"></label>
+        <label class="flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">WhatsApp</span><input id="nc-phone" type="text" value="(21) 99" class="px-3 py-2 rounded-md border border-surface-border text-sm"></label>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label class="flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">Aparelho principal</span><input id="nc-device" type="text" placeholder="Ex: iPhone 14 (128GB)" class="px-3 py-2 rounded-md border border-surface-border text-sm"></label>
+        <label class="flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">IMEI (opcional)</span><input id="nc-imei" type="text" value="359102938475610" class="px-3 py-2 rounded-md border border-surface-border text-sm font-mono"></label>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+        <label class="sm:col-span-4 flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">CEP</span><input id="nc-cep" type="text" value="20551-030" class="px-3 py-2 rounded-md border border-surface-border text-sm font-mono"></label>
+        <label class="sm:col-span-8 flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">Rua / Número / Complemento</span><input id="nc-street" type="text" placeholder="Ex: Rua Gonzaga Bastos, 120" class="px-3 py-2 rounded-md border border-surface-border text-sm"></label>
+        <label class="sm:col-span-5 flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">Bairro</span><input id="nc-nb" type="text" value="Vila Isabel" class="px-3 py-2 rounded-md border border-surface-border text-sm"></label>
+        <label class="sm:col-span-7 flex flex-col gap-1"><span class="text-xs font-medium text-ink-secondary">Cidade / UF</span><input id="nc-city" type="text" value="Rio de Janeiro - RJ" class="px-3 py-2 rounded-md border border-surface-border text-sm"></label>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-surface-border">
+        <button type="button" class="close-modal px-4 py-2 rounded-md border border-surface-border text-xs font-medium text-ink-secondary">Cancelar</button>
+        <button type="button" id="btn-save-client" class="px-4 py-2 rounded-md bg-brand-gold hover:bg-brand-gold-hover text-brand-on-gold text-xs font-semibold">Salvar cliente</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Toast Global -->
+  <div id="mapcell-toast" hidden class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-lg bg-sidebar-bg text-white text-xs font-medium shadow-lg border border-sidebar-border">
+    <span class="material-symbols-outlined text-base text-brand-gold" aria-hidden="true">check_circle</span>
+    <span id="mapcell-toast-msg"></span>
+  </div>
+
+  <script>
+    (function () {
+      const screenLogin = document.getElementById('screen-login');
+      const appShell = document.getElementById('app-shell');
+      const toastEl = document.getElementById('mapcell-toast');
+      const toastMsg = document.getElementById('mapcell-toast-msg');
+
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(window._mcTimer);
+        window._mcTimer = setTimeout(() => { toastEl.hidden = true; }, 2800);
+      }
+
+      function formatBRL(v) {
+        return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      // ---- 1. LOGIN ----
+      let selectedOp = { initials: 'MC', short: 'Mariana' };
+      document.querySelectorAll('.op-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.op-btn').forEach((b) => {
+            b.classList.remove('border-brand-gold', 'bg-brand-gold-tint');
+            b.classList.add('border-surface-border', 'bg-canvas-bg');
+          });
+          btn.classList.add('border-brand-gold', 'bg-brand-gold-tint');
+          btn.classList.remove('border-surface-border', 'bg-canvas-bg');
+          document.getElementById('login-email').value = btn.getAttribute('data-user');
+          selectedOp = {
+            initials: btn.getAttribute('data-initials'),
+            short: btn.textContent.trim().split(/\s+/)[0]
+          };
+        });
+      });
+
+      function doLogin() {
+        document.getElementById('top-user-initials').textContent = selectedOp.initials;
+        document.getElementById('top-user-short').textContent = selectedOp.short;
+        screenLogin.hidden = true;
+        appShell.hidden = false;
+        switchView('dashboard');
+        showToast('Bem-vindo(a), ' + selectedOp.short + '! Turno aberto.');
+      }
+
+      document.getElementById('btn-login-submit').addEventListener('click', doLogin);
+      document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        doLogin();
+      });
+
+      function doLogout() {
+        appShell.hidden = true;
+        screenLogin.hidden = false;
+        showToast('Sessão encerrada.');
+      }
+      document.getElementById('btn-logout-sidebar').addEventListener('click', doLogout);
+      document.getElementById('btn-user-avatar').addEventListener('click', doLogout);
+
+      // ---- 2. NAVEGAÇÃO UNIFICADA ----
+      const viewTitles = {
+        dashboard: 'Visão geral',
+        os: 'Ordens de serviço',
+        clientes: 'Clientes',
+        estoque: 'Estoque',
+        pdv: 'Frente de caixa · PDV',
+        financeiro: 'Financeiro',
+        relatorios: 'Relatórios',
+        config: 'Configurações'
+      };
+
+      function switchView(viewId) {
+        document.querySelectorAll('.app-view').forEach((sec) => {
+          sec.hidden = sec.getAttribute('data-panel') !== viewId;
+        });
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          const isMatch = btn.getAttribute('data-nav') === viewId;
+          btn.classList.toggle('bg-sidebar-active-bg', isMatch);
+          btn.classList.toggle('text-sidebar-active-text', isMatch);
+          btn.classList.toggle('font-medium', isMatch);
+          btn.classList.toggle('text-sidebar-text', !isMatch);
+        });
+        document.getElementById('header-breadcrumb').textContent = viewTitles[viewId] || 'Sistema';
+        document.getElementById('notif-popover').hidden = true;
+      }
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchView(btn.getAttribute('data-nav')));
+      });
+
+      // Notificações
+      const notifPopover = document.getElementById('notif-popover');
+      document.getElementById('btn-bell').addEventListener('click', () => {
+        notifPopover.hidden = !notifPopover.hidden;
+      });
+      document.getElementById('btn-close-notif').addEventListener('click', () => { notifPopover.hidden = true; });
+      document.querySelectorAll('.notif-jump').forEach((b) => {
+        b.addEventListener('click', () => switchView(b.getAttribute('data-jump')));
+      });
+
+      // Busca global no módulo ativo
+      document.getElementById('global-search').addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        document.querySelectorAll('.app-view:not([hidden]) tbody tr, .app-view:not([hidden]) .os-card, .app-view:not([hidden]) .client-card, .app-view:not([hidden]) .catalog-item').forEach((el) => {
+          el.hidden = q ? !el.textContent.toLowerCase().includes(q) : false;
+        });
+      });
+
+      // ---- 3. MODAIS GENÉRICOS ----
+      function closeAllModals() {
+        document.querySelectorAll('#modal-nova-os, #modal-fechar-caixa, #modal-novo-lancamento, #modal-cupom-pdv, #modal-nova-peca, #modal-whatsapp, #modal-novo-cliente').forEach((m) => { m.hidden = true; });
+      }
+      document.querySelectorAll('.close-modal').forEach((b) => b.addEventListener('click', closeAllModals));
+
+      function openWhatsAppModal(target, msg) {
+        document.getElementById('wpp-target').value = target;
+        document.getElementById('wpp-msg').value = msg;
+        const digits = target.replace(/\D/g, '');
+        const phone = digits.length >= 10 ? '55' + digits : '5521974868181';
+        document.getElementById('wpp-link-open').href = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg);
+        document.getElementById('modal-whatsapp').hidden = false;
+      }
+
+      document.getElementById('wpp-btn-copy').addEventListener('click', () => {
+        const txt = document.getElementById('wpp-msg').value;
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+        showToast('Mensagem copiada para a área de transferência.');
+      });
+      document.getElementById('wpp-link-open').addEventListener('click', () => {
+        closeAllModals();
+        showToast('Abrindo conversa no WhatsApp...');
+      });
+
+      // ---- 4. VISÃO GERAL ----
+      document.getElementById('dash-open-pdv').addEventListener('click', () => switchView('pdv'));
+      document.getElementById('dash-go-stock-crit').addEventListener('click', () => {
+        switchView('estoque');
+        const critTab = document.querySelector('.stock-tab[data-cat="critico"]');
+        if (critTab) critTab.click();
+        showToast('Exibindo peças críticas para reposição.');
+      });
+
+      document.querySelectorAll('.dash-filter-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.dash-filter-tab').forEach((t) => {
+            t.classList.remove('bg-canvas-bg', 'text-ink-primary', 'border', 'border-surface-border');
+            t.classList.add('text-ink-secondary');
+          });
+          tab.classList.add('bg-canvas-bg', 'text-ink-primary', 'border', 'border-surface-border');
+          tab.classList.remove('text-ink-secondary');
+          const sec = tab.getAttribute('data-filter');
+          document.querySelectorAll('#dash-os-rows tr').forEach((r) => {
+            r.hidden = sec !== 'all' && r.getAttribute('data-sector') !== sec;
+          });
+        });
+      });
+
+      document.getElementById('dash-os-rows').addEventListener('click', (e) => {
+        const tr = e.target.closest('tr');
+        if (!tr) return;
+        const osNum = tr.getAttribute('data-os');
+        switchView('os');
+        const targetCard = document.querySelector('.os-card[data-os="' + osNum + '"]');
+        if (targetCard) targetCard.click();
+      });
+
+      // ---- 5. ORDENS DE SERVIÇO & MODAL NOVA O.S. ----
+      function bindOsCard(card) {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.os-card').forEach((c) => {
+            c.classList.remove('border-brand-gold', 'bg-brand-gold-tint');
+            c.classList.add('border-surface-border', 'bg-canvas-bg');
+          });
+          card.classList.add('border-brand-gold', 'bg-brand-gold-tint');
+          card.classList.remove('border-surface-border', 'bg-canvas-bg');
+          document.getElementById('detail-os').textContent = card.getAttribute('data-os');
+          document.getElementById('detail-device').textContent = card.getAttribute('data-device');
+          document.getElementById('detail-imei').textContent = card.getAttribute('data-imei');
+          document.getElementById('detail-client').textContent = card.getAttribute('data-client');
+          document.getElementById('detail-service').textContent = card.getAttribute('data-service');
+          document.getElementById('detail-tech').textContent = card.getAttribute('data-tech');
+          document.getElementById('detail-price').textContent = card.getAttribute('data-price-fmt');
+          document.getElementById('detail-badge').textContent = card.getAttribute('data-badge');
+        });
+      }
+      document.querySelectorAll('.os-card').forEach(bindOsCard);
+
+      document.querySelectorAll('.os-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.os-tab').forEach((t) => {
+            t.classList.remove('bg-canvas-bg', 'text-ink-primary', 'border', 'border-surface-border');
+            t.classList.add('text-ink-secondary');
+          });
+          tab.classList.add('bg-canvas-bg', 'text-ink-primary', 'border', 'border-surface-border');
+          tab.classList.remove('text-ink-secondary');
+          const st = tab.getAttribute('data-status');
+          document.querySelectorAll('.os-card').forEach((c) => {
+            c.hidden = st !== 'all' && c.getAttribute('data-status') !== st;
+          });
+        });
+      });
+
+      const statusCycle = ['Em bancada', 'Pronto p/ retirada', 'Aguardando peça', 'Triagem'];
+      document.getElementById('os-btn-cycle').addEventListener('click', () => {
+        const badge = document.getElementById('detail-badge');
+        const next = statusCycle[(statusCycle.indexOf(badge.textContent.trim()) + 1) % statusCycle.length];
+        badge.textContent = next;
+        showToast(document.getElementById('detail-os').textContent + ' atualizada para: ' + next);
+      });
+      document.getElementById('os-btn-print').addEventListener('click', () => {
+        showToast('Via da ' + document.getElementById('detail-os').textContent + ' enviada para Elgin i9 USB.');
+      });
+      document.getElementById('os-btn-wpp').addEventListener('click', () => {
+        const osCode = document.getElementById('detail-os').textContent;
+        const client = document.getElementById('detail-client').textContent;
+        const dev = document.getElementById('detail-device').textContent;
+        const svc = document.getElementById('detail-service').textContent;
+        const price = document.getElementById('detail-price').textContent;
+        const msg = 'Olá! Aqui é da MapCell® Vila Isabel.\n\nOrçamento da ' + osCode + ':\nAparelho: ' + dev + '\nServiço: ' + svc + '\nValor: ' + price + '\n\nPodemos prosseguir com o reparo?';
+        openWhatsAppModal(client, msg);
+      });
+      document.getElementById('os-btn-pdv').addEventListener('click', () => {
+        const osCode = document.getElementById('detail-os').textContent;
+        const dev = document.getElementById('detail-device').textContent.split('(')[0].trim();
+        const priceTxt = document.getElementById('detail-price').textContent;
+        const priceNum = parseFloat(priceTxt.replace(/[^\d,]/g, '').replace(',', '.')) || 0;
+        addToCart(osCode + ' · ' + dev, priceNum);
+        switchView('pdv');
+        showToast(osCode + ' enviada para o cupom do PDV.');
+      });
+
+      document.querySelectorAll('.open-nova-os-btn').forEach((b) => {
+        b.addEventListener('click', () => { document.getElementById('modal-nova-os').hidden = false; });
+      });
+
+      let nextOsNum = 4131;
+      document.getElementById('form-nova-os').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const osId = 'OS-' + (nextOsNum++);
+        const client = document.getElementById('new-os-client').value.trim();
+        const phone = document.getElementById('new-os-phone').value.trim();
+        const device = document.getElementById('new-os-device').value.trim();
+        const service = document.getElementById('new-os-service').value.trim();
+        const price = parseFloat(document.getElementById('new-os-price').value) || 0;
+        const tech = document.getElementById('new-os-tech').value;
+        const priceFmt = formatBRL(price);
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'os-card text-left border border-surface-border bg-canvas-bg hover:bg-surface-subtle rounded-lg p-4 transition-colors flex flex-col gap-2';
+        card.setAttribute('data-status', 'triagem');
+        card.setAttribute('data-os', osId);
+        card.setAttribute('data-device', device);
+        card.setAttribute('data-imei', '359000112233445');
+        card.setAttribute('data-client', client + ' · ' + phone);
+        card.setAttribute('data-service', service);
+        card.setAttribute('data-tech', tech);
+        card.setAttribute('data-price', price.toFixed(2));
+        card.setAttribute('data-price-fmt', priceFmt);
+        card.setAttribute('data-badge', 'Triagem');
+        card.innerHTML = '<div class="flex items-center justify-between gap-2"><span class="font-mono text-xs font-semibold text-ink-primary">' + osId + '</span><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-status-blue-bg text-status-blue-text">Triagem</span></div><p class="text-sm font-semibold text-ink-primary">' + device + ' — ' + service + '</p><div class="flex items-center justify-between text-xs text-ink-secondary"><span>' + client + '</span><span class="font-mono font-medium text-ink-primary tabular-nums">' + priceFmt + '</span></div>';
+        document.getElementById('os-cards-list').prepend(card);
+        bindOsCard(card);
+        card.click();
+
+        const tr = document.createElement('tr');
+        tr.setAttribute('data-sector', 'balcao');
+        tr.setAttribute('data-os', osId);
+        tr.className = 'dash-os-row cursor-pointer hover:bg-surface-subtle transition-colors';
+        tr.innerHTML = '<td class="px-4 py-3.5 font-mono text-xs text-ink-primary whitespace-nowrap tabular-nums">' + osId + '</td><td class="px-4 py-3.5"><p class="font-medium text-ink-primary">' + device + ' — ' + service + '</p><p class="text-xs text-ink-secondary">Aberta agora</p></td><td class="px-4 py-3.5 text-ink-primary whitespace-nowrap">' + client + '</td><td class="px-4 py-3.5 text-xs text-ink-secondary whitespace-nowrap">' + tech + '</td><td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-status-blue-bg text-status-blue-text">Triagem</span></td><td class="px-4 py-3.5 text-right font-mono text-xs text-ink-primary whitespace-nowrap tabular-nums">' + priceFmt + '</td>';
+        document.getElementById('dash-os-rows').prepend(tr);
+
+        closeAllModals();
+        e.target.reset();
+        switchView('os');
+        showToast(osId + ' criada e adicionada ao sistema!');
+      });
+
+      // ---- 6. CLIENTES ----
+      const addrStore = {
+        CF: { cep: '20551-031', street: 'Boulevard 28 de Setembro, 310 — Apt 402', nb: 'Vila Isabel', city: 'Rio de Janeiro - RJ' },
+        RM: { cep: '20550-010', street: 'Rua Visconde de Santa Isabel, 148 — Casa 2', nb: 'Vila Isabel', city: 'Rio de Janeiro - RJ' },
+        BA: { cep: '20520-052', street: 'Rua Conde de Bonfim, 422 — Bl. B, 701', nb: 'Tijuca', city: 'Rio de Janeiro - RJ' },
+        JR: { cep: '20560-001', street: 'Rua Barão de Mesquita, 815 — Apt 204', nb: 'Vila Isabel', city: 'Rio de Janeiro - RJ' },
+        MP: { cep: '20271-130', street: 'Rua São Francisco Xavier, 512 — Apt 301', nb: 'Maracanã', city: 'Rio de Janeiro - RJ' }
+      };
+      let activeClientIni = 'CF';
+
+      function bindClientCard(card) {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.client-card').forEach((c) => {
+            c.classList.remove('border-brand-gold', 'bg-brand-gold-tint');
+            c.classList.add('border-surface-border', 'bg-canvas-bg');
+          });
+          card.classList.add('border-brand-gold', 'bg-brand-gold-tint');
+          card.classList.remove('border-surface-border', 'bg-canvas-bg');
+          activeClientIni = card.getAttribute('data-initials');
+          document.getElementById('c-initials').textContent = activeClientIni;
+          document.getElementById('c-name').textContent = card.getAttribute('data-name');
+          document.getElementById('c-meta').textContent = card.getAttribute('data-meta');
+          document.getElementById('c-total').textContent = card.getAttribute('data-total');
+          document.getElementById('c-os').textContent = card.getAttribute('data-os');
+          document.getElementById('c-visit').textContent = card.getAttribute('data-visit');
+          document.getElementById('c-device').textContent = card.getAttribute('data-device');
+          document.getElementById('c-imei').textContent = card.getAttribute('data-imei');
+          const a = addrStore[activeClientIni] || addrStore.CF;
+          document.getElementById('c-cep').value = a.cep;
+          document.getElementById('c-street').value = a.street;
+          document.getElementById('c-neighborhood').value = a.nb;
+          document.getElementById('c-city').value = a.city;
+        });
+      }
+      document.querySelectorAll('.client-card').forEach(bindClientCard);
+
+      document.querySelectorAll('.client-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.client-tab').forEach((t) => {
+            t.classList.remove('bg-canvas-bg', 'text-ink-primary', 'border', 'border-surface-border');
+            t.classList.add('text-ink-secondary');
+          });
+          tab.classList.add('bg-canvas-bg', 'text-ink-primary', 'border', 'border-surface-border');
+          tab.classList.remove('text-ink-secondary');
+          const f = tab.getAttribute('data-filter');
+          document.querySelectorAll('.client-card').forEach((c) => {
+            c.hidden = f !== 'all' && c.getAttribute('data-filter') !== f;
+          });
+        });
+      });
+
+      document.getElementById('client-addr-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        addrStore[activeClientIni] = {
+          cep: document.getElementById('c-cep').value,
+          street: document.getElementById('c-street').value,
+          nb: document.getElementById('c-neighborhood').value,
+          city: document.getElementById('c-city').value
+        };
+        showToast('Endereço de ' + document.getElementById('c-name').textContent + ' salvo.');
+      });
+      document.getElementById('client-btn-wpp').addEventListener('click', () => {
+        const cname = document.getElementById('c-name').textContent;
+        const meta = document.getElementById('c-meta').textContent;
+        const dev = document.getElementById('c-device').textContent;
+        const msg = 'Olá, ' + cname + '! Aqui é da MapCell® Vila Isabel (Boulevard 28 de Setembro, 373 - Loja H).\nEstamos entrando em contato sobre o seu aparelho: ' + dev + '.';
+        openWhatsAppModal(cname + ' · ' + meta, msg);
+      });
+      document.getElementById('client-btn-new-os').addEventListener('click', () => {
+        document.getElementById('new-os-client').value = document.getElementById('c-name').textContent;
+        document.getElementById('modal-nova-os').hidden = false;
+      });
+      document.getElementById('btn-new-client').addEventListener('click', () => {
+        document.getElementById('modal-novo-cliente').hidden = false;
+      });
+      document.getElementById('btn-save-client').addEventListener('click', () => {
+        const name = document.getElementById('nc-name').value.trim() || 'Novo Cliente';
+        const phone = document.getElementById('nc-phone').value.trim() || '(21) 99000-0000';
+        const device = document.getElementById('nc-device').value.trim() || 'Smartphone';
+        const imei = document.getElementById('nc-imei').value.trim() || '359000000000000';
+        const cep = document.getElementById('nc-cep').value.trim() || '20551-030';
+        const street = document.getElementById('nc-street').value.trim() || 'Boulevard 28 de Setembro, 373';
+        const nb = document.getElementById('nc-nb').value.trim() || 'Vila Isabel';
+        const city = document.getElementById('nc-city').value.trim() || 'Rio de Janeiro - RJ';
+        const parts = name.split(/\s+/);
+        const ini = ((parts[0]?.[0] || 'N') + (parts[1]?.[0] || parts[0]?.[1] || 'C')).toUpperCase();
+
+        addrStore[ini] = { cep, street, nb, city };
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'client-card text-left border border-surface-border bg-canvas-bg hover:bg-surface-subtle rounded-lg p-4 transition-colors flex items-center justify-between gap-3';
+        card.setAttribute('data-filter', 'recorrente');
+        card.setAttribute('data-initials', ini);
+        card.setAttribute('data-name', name);
+        card.setAttribute('data-meta', 'Cliente cadastrado hoje · ' + nb + ' · ' + phone);
+        card.setAttribute('data-total', 'R$ 0,00');
+        card.setAttribute('data-os', '0 O.S.');
+        card.setAttribute('data-visit', 'Hoje');
+        card.setAttribute('data-device', device);
+        card.setAttribute('data-imei', imei);
+        card.innerHTML =
+          '<div class="flex items-center gap-3 min-w-0">' +
+            '<span class="w-9 h-9 rounded-full bg-surface-subtle border border-surface-border text-ink-primary text-xs font-semibold inline-flex items-center justify-center shrink-0">' + ini + '</span>' +
+            '<div class="min-w-0"><p class="text-sm font-semibold text-ink-primary truncate">' + name + '</p><p class="text-xs text-ink-secondary truncate">' + phone + ' · ' + nb + '</p></div>' +
+          '</div>' +
+          '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-status-blue-bg text-status-blue-text shrink-0">Novo</span>';
+        document.getElementById('client-cards-list').prepend(card);
+        bindClientCard(card);
+        card.click();
+        closeAllModals();
+        document.getElementById('nc-name').value = '';
+        document.getElementById('nc-device').value = '';
+        document.getElementById('nc-street').value = '';
+        showToast(name + ' cadastrado(a) com sucesso!');
+      });
+
+      // ---- 7. ESTOQUE ----
+      document.querySelectorAll('.stock-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.stock-tab').forEach((t) => {
+            t.classList.remove('bg-canvas-bg', 'text-ink-primary', 'border', 'border-surface-border');
+            if (!t.classList.contains('text-status-red-text')) t.classList.add('text-ink-secondary');
+          });
+          tab.classList.add('bg-canvas-bg', 'border', 'border-surface-border');
+          if (!tab.classList.contains('text-status-red-text')) {
+            tab.classList.add('text-ink-primary');
+            tab.classList.remove('text-ink-secondary');
+          }
+          const cat = tab.getAttribute('data-cat');
+          document.querySelectorAll('#stock-body tr').forEach((tr) => {
+            const isCrit = tr.getAttribute('data-critical') === 'true';
+            tr.hidden = !(cat === 'all' || (cat === 'critico' && isCrit) || tr.getAttribute('data-cat') === cat);
+          });
+        });
+      });
+
+      function bindStockRepor(btn) {
+        btn.addEventListener('click', () => {
+          const tr = btn.closest('tr');
+          const qtyEl = tr.querySelector('.stock-qty');
+          const badgeEl = tr.querySelector('.stock-badge');
+          const cur = parseInt(qtyEl.textContent.trim(), 10) || 0;
+          qtyEl.textContent = String(cur + 5);
+          qtyEl.className = 'stock-qty px-4 py-3.5 text-center font-mono text-sm font-semibold text-ink-primary tabular-nums';
+          badgeEl.textContent = 'Normal';
+          badgeEl.className = 'stock-badge inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-status-green-bg text-status-green-text';
+          tr.setAttribute('data-critical', 'false');
+          showToast('Reposição (+5 un.) registrada.');
+        });
+      }
+      document.querySelectorAll('.stock-repor-btn').forEach(bindStockRepor);
+
+      document.getElementById('btn-new-part').addEventListener('click', () => {
+        document.getElementById('modal-nova-peca').hidden = false;
+      });
+
+      document.getElementById('btn-save-part').addEventListener('click', () => {
+        const code = document.getElementById('part-code').value.trim() || 'PEC-999';
+        const name = document.getElementById('part-name').value.trim() || 'Nova Peça Cadastrada';
+        const cat = document.getElementById('part-cat').value;
+        const catLabel = document.getElementById('part-cat').selectedOptions[0].textContent;
+        const loc = document.getElementById('part-loc').value.trim() || 'Gaveta A1';
+        const qty = parseInt(document.getElementById('part-qty').value, 10) || 0;
+        const price = parseFloat(document.getElementById('part-price').value) || 0;
+        const isCrit = qty <= 2;
+
+        const tr = document.createElement('tr');
+        tr.setAttribute('data-cat', cat);
+        tr.setAttribute('data-critical', isCrit ? 'true' : 'false');
+        tr.className = 'hover:bg-surface-subtle transition-colors';
+        tr.innerHTML =
+          '<td class="px-4 py-3.5 font-mono text-xs text-ink-secondary whitespace-nowrap">' + code + '</td>' +
+          '<td class="px-4 py-3.5"><p class="font-medium text-ink-primary">' + name + '</p><p class="text-xs text-ink-secondary">' + catLabel + '</p></td>' +
+          '<td class="px-4 py-3.5 text-xs text-ink-secondary whitespace-nowrap">' + loc + '</td>' +
+          '<td class="stock-qty px-4 py-3.5 text-center font-mono text-sm font-semibold ' + (isCrit ? 'text-status-red-text' : 'text-ink-primary') + ' tabular-nums">' + qty + '</td>' +
+          '<td class="px-4 py-3.5 text-right font-mono text-xs text-ink-primary tabular-nums">' + formatBRL(price) + '</td>' +
+          '<td class="px-4 py-3.5 whitespace-nowrap"><span class="stock-badge inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ' + (isCrit ? 'bg-status-red-bg text-status-red-text">Crítico' : 'bg-status-green-bg text-status-green-text">Normal') + '</span></td>' +
+          '<td class="px-4 py-3.5 text-right whitespace-nowrap"><button type="button" class="stock-repor-btn px-2.5 py-1 rounded border border-surface-border text-xs font-medium text-ink-primary hover:bg-brand-gold-tint hover:border-brand-gold transition-colors">Repor</button></td>';
+        document.getElementById('stock-body').prepend(tr);
+        bindStockRepor(tr.querySelector('.stock-repor-btn'));
+        closeAllModals();
+        document.getElementById('part-name').value = '';
+        showToast(name + ' cadastrada no estoque!');
+      });
+
+      // ---- 8. PDV / FRENTE DE CAIXA ----
+      const cartList = document.getElementById('cart-list');
+      function recalcCart() {
+        const rows = cartList.querySelectorAll('li');
+        let sum = 0;
+        rows.forEach((li) => { sum += parseFloat(li.getAttribute('data-price') || '0') || 0; });
+        document.getElementById('cart-count').textContent = rows.length + (rows.length === 1 ? ' item' : ' itens');
+        document.getElementById('subtotal-val').textContent = formatBRL(sum);
+        const disc = sum > 14.9 ? 14.9 : 0;
+        document.getElementById('discount-val').textContent = '- ' + formatBRL(disc);
+        document.getElementById('total-val').textContent = formatBRL(Math.max(0, sum - disc));
+      }
+      function addToCart(name, price) {
+        const li = document.createElement('li');
+        li.setAttribute('data-price', price.toFixed(2));
+        li.className = 'py-2.5 flex items-center justify-between gap-2';
+        li.innerHTML = '<div class="min-w-0"><p class="font-medium text-ink-primary truncate">' + name + '</p><p class="text-xs text-ink-secondary font-mono tabular-nums">1x ' + formatBRL(price) + '</p></div><div class="flex items-center gap-2 shrink-0"><span class="font-mono text-sm font-semibold text-ink-primary tabular-nums">' + formatBRL(price) + '</span><button type="button" aria-label="Remover item" class="remove-item text-ink-secondary hover:text-status-red-text p-1"><span class="material-symbols-outlined text-base">close</span></button></div>';
+        cartList.appendChild(li);
+        recalcCart();
+      }
+      cartList.addEventListener('click', (e) => {
+        const rem = e.target.closest('.remove-item');
+        if (rem) { rem.closest('li').remove(); recalcCart(); showToast('Item removido do cupom.'); }
+      });
+      document.querySelectorAll('.catalog-item').forEach((item) => {
+        item.addEventListener('click', () => {
+          addToCart(item.getAttribute('data-name'), parseFloat(item.getAttribute('data-price') || '0'));
+          showToast('Adicionado: ' + item.getAttribute('data-name'));
+        });
+      });
+      document.querySelectorAll('.pdv-cat-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.pdv-cat-tab').forEach((t) => {
+            t.classList.remove('bg-canvas-bg', 'text-ink-primary', 'border', 'border-surface-border');
+            t.classList.add('text-ink-secondary');
+          });
+          tab.classList.add('bg-canvas-bg', 'text-ink-primary', 'border', 'border-surface-border');
+          tab.classList.remove('text-ink-secondary');
+          const cat = tab.getAttribute('data-cat');
+          document.querySelectorAll('.catalog-item').forEach((it) => {
+            it.hidden = cat !== 'all' && it.getAttribute('data-cat') !== cat;
+          });
+        });
+      });
+
+      let activePayLabel = 'Pix';
+      document.querySelectorAll('.pay-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.pay-btn').forEach((b) => {
+            b.classList.remove('border-brand-gold', 'bg-brand-gold-tint', 'text-ink-primary', 'font-semibold');
+            b.classList.add('border-surface-border', 'bg-canvas-bg', 'text-ink-secondary', 'font-medium');
+          });
+          btn.classList.add('border-brand-gold', 'bg-brand-gold-tint', 'text-ink-primary', 'font-semibold');
+          btn.classList.remove('border-surface-border', 'bg-canvas-bg', 'text-ink-secondary', 'font-medium');
+          document.getElementById('pay-hint').textContent = btn.getAttribute('data-pay');
+          activePayLabel = btn.textContent.split('(')[0].trim();
+        });
+      });
+
+      const pdvClients = [
+        { ini: 'CF', name: 'Camila Ferreira', phone: '(21) 98741-2204 · Cupom não fiscal' },
+        { ini: 'RM', name: 'Rafael Mendes', phone: '(21) 99412-8830 · Cupom não fiscal' },
+        { ini: 'BC', name: 'Consumidor Balcão', phone: 'Venda rápida sem cadastro' }
+      ];
+      let pdvClientIdx = 0;
+      document.getElementById('pdv-btn-swap-client').addEventListener('click', () => {
+        pdvClientIdx = (pdvClientIdx + 1) % pdvClients.length;
+        const c = pdvClients[pdvClientIdx];
+        document.getElementById('pdv-client-ini').textContent = c.ini;
+        document.getElementById('pdv-client-name').textContent = c.name;
+        document.getElementById('pdv-client-phone').textContent = c.phone;
+        showToast('Cliente do cupom alterado para ' + c.name);
+      });
+
+      document.getElementById('pdv-btn-finish').addEventListener('click', () => {
+        document.getElementById('rec-client').textContent = document.getElementById('pdv-client-name').textContent;
+        document.getElementById('rec-pay').textContent = activePayLabel;
+        document.getElementById('rec-total').textContent = document.getElementById('total-val').textContent;
+        document.getElementById('modal-cupom-pdv').hidden = false;
+      });
+      document.getElementById('confirm-cupom-pdv').addEventListener('click', () => {
+        cartList.innerHTML = '';
+        recalcCart();
+        closeAllModals();
+        showToast('Venda finalizada! Cupom impresso na Elgin i9 USB.');
+      });
+      document.getElementById('pdv-btn-quote').addEventListener('click', () => showToast('Orçamento salvo e vinculado ao cliente.'));
+      document.getElementById('pdv-btn-cancel').addEventListener('click', () => {
+        cartList.innerHTML = '';
+        recalcCart();
+        showToast('Cupom cancelado.');
+      });
+
+      // ---- 9. FINANCEIRO & FECHAR CAIXA ----
+      document.querySelectorAll('.open-fechar-caixa').forEach((b) => {
+        b.addEventListener('click', () => { document.getElementById('modal-fechar-caixa').hidden = false; });
+      });
+      document.getElementById('confirm-fechar-caixa').addEventListener('click', () => {
+        closeAllModals();
+        showToast('Turno do Caixa #01 conferido e fechado!');
+      });
+      document.getElementById('btn-novo-lancamento').addEventListener('click', () => {
+        document.getElementById('modal-novo-lancamento').hidden = false;
+      });
+      document.getElementById('form-novo-lanc').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const type = document.getElementById('lanc-type').value;
+        const desc = document.getElementById('lanc-desc').value.trim();
+        const pay = document.getElementById('lanc-pay').value;
+        const val = parseFloat(document.getElementById('lanc-val').value) || 0;
+        const tr = document.createElement('tr');
+        tr.setAttribute('data-type', type);
+        tr.className = 'hover:bg-surface-subtle transition-colors';
+        const isIn = type === 'entrada';
+        tr.innerHTML = '<td class="px-4 py-3.5 font-mono text-xs text-ink-secondary whitespace-nowrap tabular-nums">Agora</td><td class="px-4 py-3.5"><p class="font-medium text-ink-primary">' + desc + '</p><p class="text-xs text-ink-secondary">Lançamento manual</p></td><td class="px-4 py-3.5 text-xs text-ink-secondary whitespace-nowrap">' + pay + '</td><td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ' + (isIn ? 'bg-status-green-bg text-status-green-text">Recebido' : 'bg-surface-subtle border border-surface-border text-ink-secondary">Pago') + '</span></td><td class="px-4 py-3.5 text-right font-mono text-xs font-semibold ' + (isIn ? 'text-status-green-text">+ ' : 'text-status-red-text">- ') + formatBRL(val) + '</td>';
+        document.getElementById('fin-rows').prepend(tr);
+        closeAllModals();
+        e.target.reset();
+        showToast('Lançamento registrado no financeiro.');
+      });
+      document.querySelectorAll('.fin-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.fin-tab').forEach((t) => {
+            t.classList.remove('bg-canvas-bg', 'text-ink-primary', 'border', 'border-surface-border');
+            t.classList.add('text-ink-secondary');
+          });
+          tab.classList.add('bg-canvas-bg', 'text-ink-primary', 'border', 'border-surface-border');
+          tab.classList.remove('text-ink-secondary');
+          const tp = tab.getAttribute('data-type');
+          document.querySelectorAll('#fin-rows tr').forEach((r) => {
+            r.hidden = tp !== 'all' && r.getAttribute('data-type') !== tp;
+          });
+        });
+      });
+
+      // ---- 10. RELATÓRIOS & CONFIGURAÇÕES ----
+      document.querySelectorAll('.period-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.period-tab').forEach((t) => {
+            t.classList.remove('bg-canvas-bg', 'text-ink-primary', 'border', 'border-surface-border');
+            t.classList.add('text-ink-secondary');
+          });
+          tab.classList.add('bg-canvas-bg', 'text-ink-primary', 'border', 'border-surface-border');
+          tab.classList.remove('text-ink-secondary');
+          document.getElementById('rep-rev').textContent = tab.getAttribute('data-rev');
+          document.getElementById('rep-os').textContent = tab.getAttribute('data-os');
+          document.getElementById('rep-margin').textContent = tab.getAttribute('data-margin');
+          document.getElementById('rep-ticket').textContent = tab.getAttribute('data-ticket');
+          showToast('Período atualizado: ' + tab.textContent.trim());
+        });
+      });
+      document.getElementById('btn-export-report').addEventListener('click', () => showToast('Relatório exportado em CSV.'));
+      document.querySelectorAll('.cfg-btn').forEach((b) => {
+        b.addEventListener('click', () => showToast(b.getAttribute('data-toast')));
+      });
+    })();
+  </script>
+
+
+
+</body></html>
